@@ -82,7 +82,7 @@
     --secondary-foreground: oklch(0.985 0 0);
 
     --muted: oklch(0.25 0 0);
-    --muted-foreground: oklch(0.70 0 0);
+    --muted-foreground: oklch(0.7 0 0);
 
     --accent: oklch(0.32 0.15 265);
     /* Blue Accent */

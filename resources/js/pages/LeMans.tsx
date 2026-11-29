@@ -1,15 +1,31 @@
-import LandingLayout from '@/layouts/LandingLayout';
-import { Link, usePage } from '@inertiajs/react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import {
-    MapPin, Ship, Wrench, Flag, Globe, Timer, Users,
-    ChevronRight, Settings, FileText, Package,
-    Moon, Sun, Truck, ArrowRight, X, Calendar, Award, Camera
-} from 'lucide-react';
-import { useRef, useState, useMemo, createElement } from 'react';
-import { Button } from '@/components/ui/button';
-import type { LucideIcon } from 'lucide-react';
 import type { PageProps } from '@inertiajs/core';
+import { Link, usePage } from '@inertiajs/react';
+import {
+    AnimatePresence,
+    motion,
+    useScroll,
+    useTransform,
+} from 'framer-motion';
+import type { LucideIcon } from 'lucide-react';
+import {
+    ArrowRight,
+    Award,
+    Calendar,
+    Camera,
+    ChevronRight,
+    FileText,
+    Flag,
+    Globe,
+    Moon,
+    Package,
+    Sun,
+    Truck,
+    Users,
+    X,
+} from 'lucide-react';
+import { createElement, useMemo, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
 import { motorsportLucideIcon } from '@/lib/motorsport-icons';
 import type { LeMansContent, LeMansJourneyLocation } from '@/types/motorsport';
 
@@ -39,7 +55,8 @@ const FALLBACK_JOURNEY_RAW: LeMansJourneyLocation[] = [
             'Load mobile workshop equipment',
             'Final chassis inspection & sign-off',
         ],
-        description: 'The Stone, Staffordshire workshop transforms into a command center. Every component is checked, documented, and prepared for the 24-hour journey.',
+        description:
+            'The Stone, Staffordshire workshop transforms into a command center. Every component is checked, documented, and prepared for the 24-hour journey.',
     },
     {
         id: 'ferry',
@@ -55,7 +72,8 @@ const FALLBACK_JOURNEY_RAW: LeMansJourneyLocation[] = [
             'Vehicle weight certification',
             '24-hour transit coordination',
         ],
-        description: 'The #69 MAN, mobile workshop, and hospitality suite are loaded onto specialized haulers for the crossing. Precision documentation ensures smooth border transitions.',
+        description:
+            'The #69 MAN, mobile workshop, and hospitality suite are loaded onto specialized haulers for the crossing. Precision documentation ensures smooth border transitions.',
     },
     {
         id: 'track',
@@ -71,7 +89,8 @@ const FALLBACK_JOURNEY_RAW: LeMansJourneyLocation[] = [
             'Coordinate with Giti Tire technicians',
             'Prepare B2B hospitality suite',
         ],
-        description: 'At Circuit Bugatti, the Jenkins footprint rises — a high-tech compound designed to host international partners and provide race-ready infrastructure.',
+        description:
+            'At Circuit Bugatti, the Jenkins footprint rises — a high-tech compound designed to host international partners and provide race-ready infrastructure.',
     },
 ];
 
@@ -83,28 +102,43 @@ function toJourneyLocations(raw: LeMansJourneyLocation[]): JourneyLocation[] {
 }
 
 const FALLBACK_CIRCUIT_FEATURES = [
-    { name: 'Dunlop Curve', description: 'The legendary high-speed sweeper requiring precise throttle control through the apex.' },
-    { name: 'Chicane de la Chapelle', description: 'Heavy braking zone demanding maximum water-spray cooling to prevent brake fade.' },
-    { name: 'Continental Tarmac', description: 'Wide, high-grip surface allowing for 5-wide racing into corners — unlike anything in the UK.' },
+    {
+        name: 'Dunlop Curve',
+        description:
+            'The legendary high-speed sweeper requiring precise throttle control through the apex.',
+    },
+    {
+        name: 'Chicane de la Chapelle',
+        description:
+            'Heavy braking zone demanding maximum water-spray cooling to prevent brake fade.',
+    },
+    {
+        name: 'Continental Tarmac',
+        description:
+            'Wide, high-grip surface allowing for 5-wide racing into corners — unlike anything in the UK.',
+    },
 ];
 
 const FALLBACK_TECH_FOCUS_RAW = [
     {
         icon: 'Droplets',
         title: 'Max-Flow Radiator',
-        description: 'Increased water-spray capacity for Juratek discs to combat extreme thermal energy in Bugatti\'s heavy braking zones.',
+        description:
+            "Increased water-spray capacity for Juratek discs to combat extreme thermal energy in Bugatti's heavy braking zones.",
         color: 'text-blue-400',
     },
     {
         icon: 'Thermometer',
         title: 'Heat Management',
-        description: 'September heat requires aggressive cooling strategies. Ambient temperature is the difference between podium and DNF.',
+        description:
+            'September heat requires aggressive cooling strategies. Ambient temperature is the difference between podium and DNF.',
         color: 'text-orange-400',
     },
     {
         icon: 'Settings',
         title: 'Tire Pressure Calibration',
-        description: 'Giti Tire technicians work alongside David to adjust pressures for higher track temperatures — preventing "cooked" rubber.',
+        description:
+            'Giti Tire technicians work alongside David to adjust pressures for higher track temperatures — preventing "cooked" rubber.',
         color: 'text-primary',
     },
 ];
@@ -129,7 +163,8 @@ const FALLBACK_EVENT_SCHEMA: Record<string, unknown> = {
         '@type': 'SportsTeam',
         name: 'Jenkins Motorsports',
     },
-    description: 'The French round of the British Truck Racing Championship and 24 Heures Camions at Le Mans.',
+    description:
+        'The French round of the British Truck Racing Championship and 24 Heures Camions at Le Mans.',
 };
 
 type LeMansPageProps = PageProps & {
@@ -140,7 +175,7 @@ type LeMansPageProps = PageProps & {
 function JourneyHotspot({
     location,
     isActive,
-    onClick
+    onClick,
 }: {
     location: JourneyLocation;
     isActive: boolean;
@@ -151,7 +186,7 @@ function JourneyHotspot({
     return (
         <motion.button
             onClick={onClick}
-            className={`absolute transform -translate-x-1/2 -translate-y-1/2 z-20 group`}
+            className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 transform`}
             style={{ left: `${location.position}%`, top: '50%' }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
@@ -159,18 +194,22 @@ function JourneyHotspot({
             <div className={`relative flex flex-col items-center`}>
                 {/* Pulse Animation */}
                 <motion.div
-                    className={`absolute w-16 h-16 rounded-full ${location.color} opacity-20`}
+                    className={`absolute h-16 w-16 rounded-full ${location.color} opacity-20`}
                     animate={{ scale: [1, 1.5, 1], opacity: [0.3, 0, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity }}
                 />
 
                 {/* Icon Container */}
-                <div className={`relative w-14 h-14 rounded-full border-2 ${isActive ? 'bg-white border-white' : 'bg-black/80 border-white/50 group-hover:border-white'} flex items-center justify-center transition-all duration-300 shadow-lg`}>
-                    <Icon className={`h-7 w-7 transition-colors ${isActive ? 'text-black' : location.color}`} />
+                <div
+                    className={`relative h-14 w-14 rounded-full border-2 ${isActive ? 'border-white bg-white' : 'border-white/50 bg-black/80 group-hover:border-white'} flex items-center justify-center shadow-lg transition-all duration-300`}
+                >
+                    <Icon
+                        className={`h-7 w-7 transition-colors ${isActive ? 'text-black' : location.color}`}
+                    />
                 </div>
 
                 {/* City Label */}
-                <span className="mt-3 font-heading text-xs md:text-sm font-black uppercase tracking-widest text-white whitespace-nowrap">
+                <span className="mt-3 font-heading text-xs font-black tracking-widest whitespace-nowrap text-white uppercase md:text-sm">
                     {location.city}
                 </span>
             </div>
@@ -186,14 +225,29 @@ function JourneyMap({ locations }: { locations: JourneyLocation[] }) {
     return (
         <div className="relative py-16">
             {/* Map Route Container */}
-            <div className="relative h-32 md:h-40 flex items-center">
+            <div className="relative flex h-32 items-center md:h-40">
                 {/* Animated Route Line */}
-                <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+                <svg
+                    className="absolute inset-0 h-full w-full"
+                    preserveAspectRatio="none"
+                >
                     <defs>
-                        <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="var(--color-primary)" />
+                        <linearGradient
+                            id="routeGradient"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="0%"
+                        >
+                            <stop
+                                offset="0%"
+                                stopColor="var(--color-primary)"
+                            />
                             <stop offset="50%" stopColor="#60a5fa" />
-                            <stop offset="100%" stopColor="var(--color-destructive)" />
+                            <stop
+                                offset="100%"
+                                stopColor="var(--color-destructive)"
+                            />
                         </linearGradient>
                     </defs>
 
@@ -219,19 +273,19 @@ function JourneyMap({ locations }: { locations: JourneyLocation[] }) {
                         initial={{ strokeDashoffset: 1000 }}
                         whileInView={{ strokeDashoffset: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 2, ease: "easeOut" }}
+                        transition={{ duration: 2, ease: 'easeOut' }}
                         style={{ vectorEffect: 'non-scaling-stroke' }}
                     />
                 </svg>
 
                 {/* Gradient Line beneath */}
-                <div className="absolute left-0 right-0 top-1/2 h-1">
+                <div className="absolute top-1/2 right-0 left-0 h-1">
                     <motion.div
-                        className="h-full bg-gradient-to-r from-primary via-blue-400 to-destructive rounded-full"
+                        className="h-full rounded-full bg-gradient-to-r from-primary via-blue-400 to-destructive"
                         initial={{ scaleX: 0, originX: 0 }}
                         whileInView={{ scaleX: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 1.5, ease: "easeOut" }}
+                        transition={{ duration: 1.5, ease: 'easeOut' }}
                     />
                 </div>
 
@@ -241,7 +295,13 @@ function JourneyMap({ locations }: { locations: JourneyLocation[] }) {
                         key={location.id}
                         location={location}
                         isActive={activeLocation === location.id}
-                        onClick={() => setActiveLocation(activeLocation === location.id ? null : location.id)}
+                        onClick={() =>
+                            setActiveLocation(
+                                activeLocation === location.id
+                                    ? null
+                                    : location.id,
+                            )
+                        }
                     />
                 ))}
             </div>
@@ -254,51 +314,71 @@ function JourneyMap({ locations }: { locations: JourneyLocation[] }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         transition={{ duration: 0.3 }}
-                        className="mt-8 relative"
+                        className="relative mt-8"
                     >
-                        <div className="bg-gradient-to-br from-secondary/60 to-secondary/30 border border-white/10 p-6 md:p-8 relative overflow-hidden">
+                        <div className="relative overflow-hidden border border-white/10 bg-gradient-to-br from-secondary/60 to-secondary/30 p-6 md:p-8">
                             {/* Close button */}
                             <button
                                 onClick={() => setActiveLocation(null)}
-                                className="absolute top-4 right-4 p-2 text-white/50 hover:text-white transition-colors"
+                                className="absolute top-4 right-4 p-2 text-white/50 transition-colors hover:text-white"
                             >
                                 <X className="h-5 w-5" />
                             </button>
 
                             {/* Accent Line */}
-                            <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${activeData.id === 'workshop' ? 'from-primary to-transparent' : activeData.id === 'ferry' ? 'from-blue-400 to-transparent' : 'from-destructive to-transparent'}`} />
+                            <div
+                                className={`absolute top-0 left-0 h-1 w-full bg-gradient-to-r ${activeData.id === 'workshop' ? 'from-primary to-transparent' : activeData.id === 'ferry' ? 'from-blue-400 to-transparent' : 'from-destructive to-transparent'}`}
+                            />
 
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                                 {/* Left: Description */}
                                 <div>
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <div className={`p-3 rounded-full bg-black/50 border border-white/10`}>
-                                            {createElement(activeData.icon, { className: `h-6 w-6 ${activeData.color}` })}
+                                    <div className="mb-4 flex items-center gap-3">
+                                        <div
+                                            className={`rounded-full border border-white/10 bg-black/50 p-3`}
+                                        >
+                                            {createElement(activeData.icon, {
+                                                className: `h-6 w-6 ${activeData.color}`,
+                                            })}
                                         </div>
                                         <div>
-                                            <span className={`text-xs uppercase tracking-widest ${activeData.color}`}>{activeData.city}</span>
-                                            <h4 className="font-heading text-2xl font-bold uppercase italic text-white">{activeData.name}</h4>
+                                            <span
+                                                className={`text-xs tracking-widest uppercase ${activeData.color}`}
+                                            >
+                                                {activeData.city}
+                                            </span>
+                                            <h4 className="font-heading text-2xl font-bold text-white uppercase italic">
+                                                {activeData.name}
+                                            </h4>
                                         </div>
                                     </div>
-                                    <p className="text-muted-foreground leading-relaxed">
+                                    <p className="leading-relaxed text-muted-foreground">
                                         {activeData.description}
                                     </p>
                                 </div>
 
                                 {/* Right: Tasks */}
                                 <div>
-                                    <span className="text-xs uppercase tracking-widest text-white/50 mb-4 block">Prep Tasks</span>
+                                    <span className="mb-4 block text-xs tracking-widest text-white/50 uppercase">
+                                        Prep Tasks
+                                    </span>
                                     <ul className="space-y-3">
                                         {activeData.tasks.map((task, index) => (
                                             <motion.li
                                                 key={index}
                                                 initial={{ opacity: 0, x: 20 }}
                                                 animate={{ opacity: 1, x: 0 }}
-                                                transition={{ delay: index * 0.1 }}
+                                                transition={{
+                                                    delay: index * 0.1,
+                                                }}
                                                 className="flex items-start gap-3"
                                             >
-                                                <ArrowRight className={`h-4 w-4 mt-1 shrink-0 ${activeData.color}`} />
-                                                <span className="text-white/80 text-sm">{task}</span>
+                                                <ArrowRight
+                                                    className={`mt-1 h-4 w-4 shrink-0 ${activeData.color}`}
+                                                />
+                                                <span className="text-sm text-white/80">
+                                                    {task}
+                                                </span>
                                             </motion.li>
                                         ))}
                                     </ul>
@@ -314,9 +394,10 @@ function JourneyMap({ locations }: { locations: JourneyLocation[] }) {
                 <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-center text-muted-foreground text-sm mt-8"
+                    className="mt-8 text-center text-sm text-muted-foreground"
                 >
-                    <span className="text-primary">Click a location</span> to explore the journey logistics
+                    <span className="text-primary">Click a location</span> to
+                    explore the journey logistics
                 </motion.p>
             )}
         </div>
@@ -330,15 +411,18 @@ export default function LeMans() {
     const y = useTransform(scrollYProgress, [0, 1], [0, 300]);
 
     const journeyLocations = useMemo(() => {
-        const raw = content?.journey_locations?.locations ?? FALLBACK_JOURNEY_RAW;
+        const raw =
+            content?.journey_locations?.locations ?? FALLBACK_JOURNEY_RAW;
 
         return toJourneyLocations(raw);
     }, [content?.journey_locations?.locations]);
 
-    const circuitFeatures = content?.circuit_features?.items ?? FALLBACK_CIRCUIT_FEATURES;
+    const circuitFeatures =
+        content?.circuit_features?.items ?? FALLBACK_CIRCUIT_FEATURES;
 
     const technicalFocus = useMemo(() => {
-        const items = content?.technical_focus?.items ?? FALLBACK_TECH_FOCUS_RAW;
+        const items =
+            content?.technical_focus?.items ?? FALLBACK_TECH_FOCUS_RAW;
 
         return items.map((item) => ({
             ...item,
@@ -346,7 +430,9 @@ export default function LeMans() {
         }));
     }, [content?.technical_focus?.items]);
 
-    const eventSchema = (content?.event_schema as Record<string, unknown> | undefined) ?? FALLBACK_EVENT_SCHEMA;
+    const eventSchema =
+        (content?.event_schema as Record<string, unknown> | undefined) ??
+        FALLBACK_EVENT_SCHEMA;
 
     return (
         <LandingLayout
@@ -355,54 +441,59 @@ export default function LeMans() {
             image="/images/multiple_trucks_on_racing_tracks_2.jpg"
             schema={eventSchema as object}
         >
-            <div ref={containerRef} className="bg-black min-h-screen">
-
+            <div ref={containerRef} className="min-h-screen bg-black">
                 {/* Hero Section */}
-                <div className="relative h-screen overflow-hidden flex items-center justify-center">
+                <div className="relative flex h-screen items-center justify-center overflow-hidden">
                     {/* Parallax Background */}
-                    <motion.div
-                        className="absolute inset-0 z-0"
-                        style={{ y }}
-                    >
+                    <motion.div className="absolute inset-0 z-0" style={{ y }}>
                         <div
-                            className="w-full h-full bg-cover bg-center scale-110"
-                            style={{ backgroundImage: 'url("/images/multiple_trucks_on_racing_tracks_2.jpg")' }}
+                            className="h-full w-full scale-110 bg-cover bg-center"
+                            style={{
+                                backgroundImage:
+                                    'url("/images/multiple_trucks_on_racing_tracks_2.jpg")',
+                            }}
                         >
                             <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
                         </div>
                     </motion.div>
 
                     {/* French Flag Accent */}
-                    <div className="absolute top-0 left-0 right-0 h-2 flex z-20">
+                    <div className="absolute top-0 right-0 left-0 z-20 flex h-2">
                         <div className="flex-1 bg-blue-600" />
                         <div className="flex-1 bg-white" />
                         <div className="flex-1 bg-red-600" />
                     </div>
 
                     {/* Hero Content */}
-                    <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+                    <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
                         <motion.div
                             initial={{ y: 50, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ duration: 0.8 }}
                         >
-                            <div className="inline-flex items-center gap-3 mb-6">
+                            <div className="mb-6 inline-flex items-center gap-3">
                                 <Globe className="h-5 w-5 text-destructive" />
-                                <span className="font-heading text-sm uppercase tracking-[0.3em] text-destructive">
+                                <span className="font-heading text-sm tracking-[0.3em] text-destructive uppercase">
                                     International Round • September 2026
                                 </span>
                             </div>
 
-                            <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-black uppercase italic text-white mb-4 leading-none">
-                                Beyond the Channel.<br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-destructive">
+                            <h1 className="mb-4 font-heading text-5xl leading-none font-black text-white uppercase italic md:text-7xl lg:text-8xl">
+                                Beyond the Channel.
+                                <br />
+                                <span className="bg-gradient-to-r from-blue-400 via-white to-destructive bg-clip-text text-transparent">
                                     Beyond the Limit.
                                 </span>
                             </h1>
 
-                            <p className="text-xl md:text-2xl text-white/70 max-w-3xl mx-auto font-sans mt-6">
-                                Jenkins Motorsports takes on the world at the iconic
-                                <span className="text-white font-semibold"> Circuit Bugatti, Le Mans</span>.
+                            <p className="mx-auto mt-6 max-w-3xl font-sans text-xl text-white/70 md:text-2xl">
+                                Jenkins Motorsports takes on the world at the
+                                iconic
+                                <span className="font-semibold text-white">
+                                    {' '}
+                                    Circuit Bugatti, Le Mans
+                                </span>
+                                .
                             </p>
                         </motion.div>
 
@@ -412,30 +503,36 @@ export default function LeMans() {
                             transition={{ delay: 0.5 }}
                             className="mt-10 flex flex-wrap justify-center gap-6"
                         >
-                            <div className="flex items-center gap-2 bg-black/50 border border-white/20 px-4 py-2">
+                            <div className="flex items-center gap-2 border border-white/20 bg-black/50 px-4 py-2">
                                 <Calendar className="h-4 w-4 text-primary" />
-                                <span className="text-white/80 text-sm">Sept 26-27, 2026</span>
+                                <span className="text-sm text-white/80">
+                                    Sept 26-27, 2026
+                                </span>
                             </div>
-                            <div className="flex items-center gap-2 bg-black/50 border border-white/20 px-4 py-2">
+                            <div className="flex items-center gap-2 border border-white/20 bg-black/50 px-4 py-2">
                                 <Users className="h-4 w-4 text-primary" />
-                                <span className="text-white/80 text-sm">80,000+ Spectators</span>
+                                <span className="text-sm text-white/80">
+                                    80,000+ Spectators
+                                </span>
                             </div>
-                            <div className="flex items-center gap-2 bg-black/50 border border-white/20 px-4 py-2">
+                            <div className="flex items-center gap-2 border border-white/20 bg-black/50 px-4 py-2">
                                 <Flag className="h-4 w-4 text-destructive" />
-                                <span className="text-white/80 text-sm">Rounds 26-29</span>
+                                <span className="text-sm text-white/80">
+                                    Rounds 26-29
+                                </span>
                             </div>
                         </motion.div>
                     </div>
 
                     {/* Scroll Indicator */}
                     <motion.div
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20"
+                        className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2"
                         animate={{ y: [0, 10, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                     >
-                        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+                        <div className="flex h-10 w-6 justify-center rounded-full border-2 border-white/30">
                             <motion.div
-                                className="w-1.5 h-3 bg-primary rounded-full mt-2"
+                                className="mt-2 h-3 w-1.5 rounded-full bg-primary"
                                 animate={{ y: [0, 12, 0] }}
                                 transition={{ duration: 1.5, repeat: Infinity }}
                             />
@@ -444,11 +541,10 @@ export default function LeMans() {
                 </div>
 
                 {/* Main Content */}
-                <div className="bg-background relative z-10">
-                    <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-black to-transparent pointer-events-none" />
+                <div className="relative z-10 bg-background">
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black to-transparent" />
 
-                    <div className="container px-4 md:px-6 mx-auto py-24">
-
+                    <div className="container mx-auto px-4 py-24 md:px-6">
                         {/* The Stage: Circuit Bugatti */}
                         <motion.section
                             initial={{ y: 50, opacity: 0 }}
@@ -456,60 +552,97 @@ export default function LeMans() {
                             viewport={{ once: true }}
                             className="mb-32"
                         >
-                            <div className="text-center mb-12">
-                                <div className="inline-flex items-center gap-3 mb-4">
+                            <div className="mb-12 text-center">
+                                <div className="mb-4 inline-flex items-center gap-3">
                                     <div className="h-px w-16 bg-gradient-to-r from-transparent to-destructive" />
-                                    <span className="font-heading text-sm uppercase tracking-[0.3em] text-destructive">The Stage</span>
+                                    <span className="font-heading text-sm tracking-[0.3em] text-destructive uppercase">
+                                        The Stage
+                                    </span>
                                     <div className="h-px w-16 bg-gradient-to-l from-transparent to-destructive" />
                                 </div>
-                                <h2 className="font-heading text-4xl md:text-6xl font-black uppercase italic text-white">
-                                    Circuit <span className="text-destructive">Bugatti</span>
+                                <h2 className="font-heading text-4xl font-black text-white uppercase italic md:text-6xl">
+                                    Circuit{' '}
+                                    <span className="text-destructive">
+                                        Bugatti
+                                    </span>
                                 </h2>
                             </div>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
                                 <div className="space-y-6">
-                                    <p className="text-lg text-muted-foreground leading-relaxed">
-                                        While the BTRC is primarily a UK-based battle, the late-September pilgrimage to France is the
-                                        <strong className="text-white"> ultimate test of a team's professional infrastructure</strong>.
-                                        The Bugatti Circuit is a high-speed, technical masterpiece.
+                                    <p className="text-lg leading-relaxed text-muted-foreground">
+                                        While the BTRC is primarily a UK-based
+                                        battle, the late-September pilgrimage to
+                                        France is the
+                                        <strong className="text-white">
+                                            {' '}
+                                            ultimate test of a team's
+                                            professional infrastructure
+                                        </strong>
+                                        . The Bugatti Circuit is a high-speed,
+                                        technical masterpiece.
                                     </p>
 
                                     <div className="space-y-4">
-                                        {circuitFeatures.map((feature, index) => (
-                                            <motion.div
-                                                key={feature.name}
-                                                initial={{ x: -30, opacity: 0 }}
-                                                whileInView={{ x: 0, opacity: 1 }}
-                                                viewport={{ once: true }}
-                                                transition={{ delay: index * 0.1 }}
-                                                className="bg-secondary/30 border-l-4 border-destructive p-4"
-                                            >
-                                                <strong className="text-white block mb-1 font-heading uppercase">{feature.name}</strong>
-                                                <span className="text-muted-foreground text-sm">{feature.description}</span>
-                                            </motion.div>
-                                        ))}
+                                        {circuitFeatures.map(
+                                            (feature, index) => (
+                                                <motion.div
+                                                    key={feature.name}
+                                                    initial={{
+                                                        x: -30,
+                                                        opacity: 0,
+                                                    }}
+                                                    whileInView={{
+                                                        x: 0,
+                                                        opacity: 1,
+                                                    }}
+                                                    viewport={{ once: true }}
+                                                    transition={{
+                                                        delay: index * 0.1,
+                                                    }}
+                                                    className="border-l-4 border-destructive bg-secondary/30 p-4"
+                                                >
+                                                    <strong className="mb-1 block font-heading text-white uppercase">
+                                                        {feature.name}
+                                                    </strong>
+                                                    <span className="text-sm text-muted-foreground">
+                                                        {feature.description}
+                                                    </span>
+                                                </motion.div>
+                                            ),
+                                        )}
                                     </div>
                                 </div>
 
                                 <div className="relative">
                                     <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 via-white to-destructive opacity-20 blur-xl" />
-                                    <div className="relative bg-gradient-to-br from-secondary/40 to-secondary/20 border border-white/10 p-8">
-                                        <div className="text-center space-y-6">
+                                    <div className="relative border border-white/10 bg-gradient-to-br from-secondary/40 to-secondary/20 p-8">
+                                        <div className="space-y-6 text-center">
                                             <div className="inline-flex items-center gap-2 text-amber-500">
                                                 <Award className="h-5 w-5" />
-                                                <span className="font-heading text-sm uppercase tracking-widest">The Stakes</span>
+                                                <span className="font-heading text-sm tracking-widest uppercase">
+                                                    The Stakes
+                                                </span>
                                             </div>
-                                            <h3 className="font-heading text-3xl font-bold uppercase italic text-white">
+                                            <h3 className="font-heading text-3xl font-bold text-white uppercase italic">
                                                 International Visibility
                                             </h3>
                                             <p className="text-muted-foreground">
-                                                This round is broadcast across European networks, positioning
-                                                <span className="text-white font-semibold"> Morris Lubricants</span> and
-                                                <span className="text-white font-semibold"> Giti Tire</span> on a global stage.
+                                                This round is broadcast across
+                                                European networks, positioning
+                                                <span className="font-semibold text-white">
+                                                    {' '}
+                                                    Morris Lubricants
+                                                </span>{' '}
+                                                and
+                                                <span className="font-semibold text-white">
+                                                    {' '}
+                                                    Giti Tire
+                                                </span>{' '}
+                                                on a global stage.
                                             </p>
-                                            <div className="pt-4 border-t border-white/10">
-                                                <span className="text-xs uppercase tracking-widest text-white/50">
+                                            <div className="border-t border-white/10 pt-4">
+                                                <span className="text-xs tracking-widest text-white/50 uppercase">
                                                     24 Heures Camions • Le Mans
                                                 </span>
                                             </div>
@@ -526,35 +659,44 @@ export default function LeMans() {
                             viewport={{ once: true }}
                             className="mb-32"
                         >
-                            <div className="text-center mb-12">
-                                <div className="inline-flex items-center gap-3 mb-4">
+                            <div className="mb-12 text-center">
+                                <div className="mb-4 inline-flex items-center gap-3">
                                     <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary" />
-                                    <span className="font-heading text-sm uppercase tracking-[0.3em] text-primary">The Journey</span>
+                                    <span className="font-heading text-sm tracking-[0.3em] text-primary uppercase">
+                                        The Journey
+                                    </span>
                                     <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary" />
                                 </div>
-                                <h2 className="font-heading text-4xl md:text-6xl font-black uppercase italic text-white mb-4">
-                                    Moving a <span className="text-primary">Titan</span>
+                                <h2 className="mb-4 font-heading text-4xl font-black text-white uppercase italic md:text-6xl">
+                                    Moving a{' '}
+                                    <span className="text-primary">Titan</span>
                                 </h2>
-                                <p className="text-muted-foreground max-w-2xl mx-auto">
-                                    Taking a 1,160 BHP racing truck across the English Channel is a feat of precision logistics.
-                                    The Stone workshop becomes a command center weeks before the green light.
+                                <p className="mx-auto max-w-2xl text-muted-foreground">
+                                    Taking a 1,160 BHP racing truck across the
+                                    English Channel is a feat of precision
+                                    logistics. The Stone workshop becomes a
+                                    command center weeks before the green light.
                                 </p>
                             </div>
 
                             <JourneyMap locations={journeyLocations} />
 
                             {/* Logistics Details */}
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                            <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
                                 <motion.div
                                     initial={{ y: 30, opacity: 0 }}
                                     whileInView={{ y: 0, opacity: 1 }}
                                     viewport={{ once: true }}
-                                    className="bg-gradient-to-b from-secondary/30 to-transparent border border-white/10 p-6 text-center"
+                                    className="border border-white/10 bg-gradient-to-b from-secondary/30 to-transparent p-6 text-center"
                                 >
-                                    <Package className="h-10 w-10 text-primary mx-auto mb-4" />
-                                    <h4 className="font-heading text-lg font-bold uppercase text-white mb-2">The Cargo</h4>
+                                    <Package className="mx-auto mb-4 h-10 w-10 text-primary" />
+                                    <h4 className="mb-2 font-heading text-lg font-bold text-white uppercase">
+                                        The Cargo
+                                    </h4>
                                     <p className="text-sm text-muted-foreground">
-                                        The #69 MAN, mobile workshop, and hospitality suite loaded onto specialized haulers.
+                                        The #69 MAN, mobile workshop, and
+                                        hospitality suite loaded onto
+                                        specialized haulers.
                                     </p>
                                 </motion.div>
 
@@ -563,12 +705,16 @@ export default function LeMans() {
                                     whileInView={{ y: 0, opacity: 1 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: 0.1 }}
-                                    className="bg-gradient-to-b from-secondary/30 to-transparent border border-white/10 p-6 text-center"
+                                    className="border border-white/10 bg-gradient-to-b from-secondary/30 to-transparent p-6 text-center"
                                 >
-                                    <FileText className="h-10 w-10 text-blue-400 mx-auto mb-4" />
-                                    <h4 className="font-heading text-lg font-bold uppercase text-white mb-2">Customs & Compliance</h4>
+                                    <FileText className="mx-auto mb-4 h-10 w-10 text-blue-400" />
+                                    <h4 className="mb-2 font-heading text-lg font-bold text-white uppercase">
+                                        Customs & Compliance
+                                    </h4>
                                     <p className="text-sm text-muted-foreground">
-                                        Precision documentation for pressurized water-cooling tanks and specialized ZF gearboxes.
+                                        Precision documentation for pressurized
+                                        water-cooling tanks and specialized ZF
+                                        gearboxes.
                                     </p>
                                 </motion.div>
 
@@ -577,12 +723,16 @@ export default function LeMans() {
                                     whileInView={{ y: 0, opacity: 1 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: 0.2 }}
-                                    className="bg-gradient-to-b from-secondary/30 to-transparent border border-white/10 p-6 text-center"
+                                    className="border border-white/10 bg-gradient-to-b from-secondary/30 to-transparent p-6 text-center"
                                 >
-                                    <Truck className="h-10 w-10 text-destructive mx-auto mb-4" />
-                                    <h4 className="font-heading text-lg font-bold uppercase text-white mb-2">The Village</h4>
+                                    <Truck className="mx-auto mb-4 h-10 w-10 text-destructive" />
+                                    <h4 className="mb-2 font-heading text-lg font-bold text-white uppercase">
+                                        The Village
+                                    </h4>
                                     <p className="text-sm text-muted-foreground">
-                                        A high-tech footprint designed to host international partners and provide sterile engine tear-down environment.
+                                        A high-tech footprint designed to host
+                                        international partners and provide
+                                        sterile engine tear-down environment.
                                     </p>
                                 </motion.div>
                             </div>
@@ -595,18 +745,23 @@ export default function LeMans() {
                             viewport={{ once: true }}
                             className="mb-32"
                         >
-                            <div className="text-center mb-12">
-                                <div className="inline-flex items-center gap-3 mb-4">
+                            <div className="mb-12 text-center">
+                                <div className="mb-4 inline-flex items-center gap-3">
                                     <div className="h-px w-16 bg-gradient-to-r from-transparent to-orange-400" />
-                                    <span className="font-heading text-sm uppercase tracking-[0.3em] text-orange-400">Technical Focus</span>
+                                    <span className="font-heading text-sm tracking-[0.3em] text-orange-400 uppercase">
+                                        Technical Focus
+                                    </span>
                                     <div className="h-px w-16 bg-gradient-to-l from-transparent to-orange-400" />
                                 </div>
-                                <h2 className="font-heading text-4xl md:text-6xl font-black uppercase italic text-white">
-                                    The Heat of <span className="text-orange-400">France</span>
+                                <h2 className="font-heading text-4xl font-black text-white uppercase italic md:text-6xl">
+                                    The Heat of{' '}
+                                    <span className="text-orange-400">
+                                        France
+                                    </span>
                                 </h2>
                             </div>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                                 {technicalFocus.map((item, index) => (
                                     <motion.div
                                         key={item.title}
@@ -614,15 +769,19 @@ export default function LeMans() {
                                         whileInView={{ y: 0, opacity: 1 }}
                                         viewport={{ once: true }}
                                         transition={{ delay: index * 0.1 }}
-                                        className="bg-gradient-to-b from-secondary/30 to-transparent border border-white/10 p-8 group hover:border-white/30 transition-colors"
+                                        className="group border border-white/10 bg-gradient-to-b from-secondary/30 to-transparent p-8 transition-colors hover:border-white/30"
                                     >
-                                        <div className={`w-16 h-16 rounded-full bg-black/50 border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                                            {createElement(item.icon, { className: `h-8 w-8 ${item.color}` })}
+                                        <div
+                                            className={`mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-black/50 transition-transform group-hover:scale-110`}
+                                        >
+                                            {createElement(item.icon, {
+                                                className: `h-8 w-8 ${item.color}`,
+                                            })}
                                         </div>
-                                        <h3 className="font-heading text-xl font-bold uppercase italic text-white mb-3">
+                                        <h3 className="mb-3 font-heading text-xl font-bold text-white uppercase italic">
                                             {item.title}
                                         </h3>
-                                        <p className="text-muted-foreground text-sm leading-relaxed">
+                                        <p className="text-sm leading-relaxed text-muted-foreground">
                                             {item.description}
                                         </p>
                                     </motion.div>
@@ -634,12 +793,17 @@ export default function LeMans() {
                                 initial={{ y: 30, opacity: 0 }}
                                 whileInView={{ y: 0, opacity: 1 }}
                                 viewport={{ once: true }}
-                                className="mt-12 bg-gradient-to-r from-orange-500/10 via-orange-500/5 to-transparent border-l-4 border-orange-400 p-6 md:p-8"
+                                className="mt-12 border-l-4 border-orange-400 bg-gradient-to-r from-orange-500/10 via-orange-500/5 to-transparent p-6 md:p-8"
                             >
                                 <p className="text-lg text-white italic">
-                                    "For a 5.5-tonne truck, ambient temperature is the difference between a podium and a DNF. September in Le Mans can bring intense heat — and we prepare for the worst."
+                                    "For a 5.5-tonne truck, ambient temperature
+                                    is the difference between a podium and a
+                                    DNF. September in Le Mans can bring intense
+                                    heat — and we prepare for the worst."
                                 </p>
-                                <span className="text-muted-foreground text-sm mt-2 block">— 2026 Le Mans Technical Brief</span>
+                                <span className="mt-2 block text-sm text-muted-foreground">
+                                    — 2026 Le Mans Technical Brief
+                                </span>
                             </motion.div>
                         </motion.section>
 
@@ -650,18 +814,23 @@ export default function LeMans() {
                             viewport={{ once: true }}
                             className="mb-32"
                         >
-                            <div className="text-center mb-12">
-                                <div className="inline-flex items-center gap-3 mb-4">
+                            <div className="mb-12 text-center">
+                                <div className="mb-4 inline-flex items-center gap-3">
                                     <div className="h-px w-16 bg-gradient-to-r from-transparent to-amber-500" />
-                                    <span className="font-heading text-sm uppercase tracking-[0.3em] text-amber-500">The Experience</span>
+                                    <span className="font-heading text-sm tracking-[0.3em] text-amber-500 uppercase">
+                                        The Experience
+                                    </span>
                                     <div className="h-px w-16 bg-gradient-to-l from-transparent to-amber-500" />
                                 </div>
-                                <h2 className="font-heading text-4xl md:text-6xl font-black uppercase italic text-white">
-                                    24 Heures <span className="text-amber-500">Camions</span>
+                                <h2 className="font-heading text-4xl font-black text-white uppercase italic md:text-6xl">
+                                    24 Heures{' '}
+                                    <span className="text-amber-500">
+                                        Camions
+                                    </span>
                                 </h2>
                             </div>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
                                 {/* Night Race Visual */}
                                 <motion.div
                                     initial={{ scale: 0.9, opacity: 0 }}
@@ -670,26 +839,41 @@ export default function LeMans() {
                                     className="relative"
                                 >
                                     <div className="absolute -inset-4 bg-gradient-to-br from-primary/30 via-transparent to-amber-500/30 blur-2xl" />
-                                    <div className="relative bg-gradient-to-br from-secondary/60 to-black border border-white/10 p-8 overflow-hidden">
+                                    <div className="relative overflow-hidden border border-white/10 bg-gradient-to-br from-secondary/60 to-black p-8">
                                         {/* Night sky effect */}
                                         <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
 
-                                        <div className="relative text-center space-y-6">
+                                        <div className="relative space-y-6 text-center">
                                             <motion.div
-                                                animate={{ opacity: [0.5, 1, 0.5] }}
-                                                transition={{ duration: 2, repeat: Infinity }}
+                                                animate={{
+                                                    opacity: [0.5, 1, 0.5],
+                                                }}
+                                                transition={{
+                                                    duration: 2,
+                                                    repeat: Infinity,
+                                                }}
                                             >
-                                                <Moon className="h-16 w-16 text-amber-400 mx-auto" />
+                                                <Moon className="mx-auto h-16 w-16 text-amber-400" />
                                             </motion.div>
 
-                                            <h3 className="font-heading text-3xl font-bold uppercase italic text-white">
+                                            <h3 className="font-heading text-3xl font-bold text-white uppercase italic">
                                                 The Night Race
                                             </h3>
 
-                                            <p className="text-muted-foreground leading-relaxed">
-                                                Nothing compares to the sight of the <span className="text-primary font-semibold">#69 MAN</span>,
-                                                lit in Jenkins Blue, glowing under the floodlights of the
-                                                <span className="text-white"> Dunlop Bridge</span> as the turbocharger screams through the French night.
+                                            <p className="leading-relaxed text-muted-foreground">
+                                                Nothing compares to the sight of
+                                                the{' '}
+                                                <span className="font-semibold text-primary">
+                                                    #69 MAN
+                                                </span>
+                                                , lit in Jenkins Blue, glowing
+                                                under the floodlights of the
+                                                <span className="text-white">
+                                                    {' '}
+                                                    Dunlop Bridge
+                                                </span>{' '}
+                                                as the turbocharger screams
+                                                through the French night.
                                             </p>
 
                                             {/* Simulated lights */}
@@ -697,9 +881,17 @@ export default function LeMans() {
                                                 {[...Array(5)].map((_, i) => (
                                                     <motion.div
                                                         key={i}
-                                                        className="w-2 h-2 rounded-full bg-primary"
-                                                        animate={{ opacity: [0.3, 1, 0.3] }}
-                                                        transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+                                                        className="h-2 w-2 rounded-full bg-primary"
+                                                        animate={{
+                                                            opacity: [
+                                                                0.3, 1, 0.3,
+                                                            ],
+                                                        }}
+                                                        transition={{
+                                                            duration: 1,
+                                                            repeat: Infinity,
+                                                            delay: i * 0.2,
+                                                        }}
                                                     />
                                                 ))}
                                             </div>
@@ -709,38 +901,53 @@ export default function LeMans() {
 
                                 {/* B2B Hospitality */}
                                 <div className="space-y-6">
-                                    <div className="flex items-center gap-4 mb-4">
-                                        <div className="p-3 bg-amber-500/20 rounded-full">
+                                    <div className="mb-4 flex items-center gap-4">
+                                        <div className="rounded-full bg-amber-500/20 p-3">
                                             <Users className="h-8 w-8 text-amber-500" />
                                         </div>
-                                        <span className="font-heading text-2xl font-bold uppercase text-amber-500 tracking-widest">
+                                        <span className="font-heading text-2xl font-bold tracking-widest text-amber-500 uppercase">
                                             B2B Hospitality
                                         </span>
                                     </div>
 
-                                    <p className="text-lg text-muted-foreground leading-relaxed">
-                                        Le Mans is famous for its atmosphere. From the "Truck Show" parades to the nighttime festivities,
-                                        it is the most <strong className="text-white">visceral fan experience</strong> in the world of heavy motorsport.
+                                    <p className="text-lg leading-relaxed text-muted-foreground">
+                                        Le Mans is famous for its atmosphere.
+                                        From the "Truck Show" parades to the
+                                        nighttime festivities, it is the most{' '}
+                                        <strong className="text-white">
+                                            visceral fan experience
+                                        </strong>{' '}
+                                        in the world of heavy motorsport.
                                     </p>
 
-                                    <div className="bg-secondary/30 border border-white/10 p-6">
-                                        <h4 className="font-heading text-lg font-bold uppercase text-white mb-3">
+                                    <div className="border border-white/10 bg-secondary/30 p-6">
+                                        <h4 className="mb-3 font-heading text-lg font-bold text-white uppercase">
                                             European Summit
                                         </h4>
-                                        <p className="text-muted-foreground text-sm">
-                                            We host a dedicated summit for our sponsors, allowing UK-based partners to network with
-                                            <strong className="text-white"> continental distributors</strong> in our private trackside suite.
+                                        <p className="text-sm text-muted-foreground">
+                                            We host a dedicated summit for our
+                                            sponsors, allowing UK-based partners
+                                            to network with
+                                            <strong className="text-white">
+                                                {' '}
+                                                continental distributors
+                                            </strong>{' '}
+                                            in our private trackside suite.
                                         </p>
                                     </div>
 
                                     <div className="flex gap-4">
-                                        <div className="flex-1 bg-black/50 border border-white/10 p-4 text-center">
-                                            <Camera className="h-6 w-6 text-primary mx-auto mb-2" />
-                                            <span className="text-xs uppercase tracking-widest text-white/60">Truck Show Parades</span>
+                                        <div className="flex-1 border border-white/10 bg-black/50 p-4 text-center">
+                                            <Camera className="mx-auto mb-2 h-6 w-6 text-primary" />
+                                            <span className="text-xs tracking-widest text-white/60 uppercase">
+                                                Truck Show Parades
+                                            </span>
                                         </div>
-                                        <div className="flex-1 bg-black/50 border border-white/10 p-4 text-center">
-                                            <Sun className="h-6 w-6 text-amber-400 mx-auto mb-2" />
-                                            <span className="text-xs uppercase tracking-widest text-white/60">Nighttime Festivities</span>
+                                        <div className="flex-1 border border-white/10 bg-black/50 p-4 text-center">
+                                            <Sun className="mx-auto mb-2 h-6 w-6 text-amber-400" />
+                                            <span className="text-xs tracking-widest text-white/60 uppercase">
+                                                Nighttime Festivities
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
@@ -752,37 +959,39 @@ export default function LeMans() {
                             initial={{ y: 30, opacity: 0 }}
                             whileInView={{ y: 0, opacity: 1 }}
                             viewport={{ once: true }}
-                            className="bg-gradient-to-r from-destructive/20 via-destructive/10 to-transparent border border-destructive/30 p-8 md:p-12"
+                            className="border border-destructive/30 bg-gradient-to-r from-destructive/20 via-destructive/10 to-transparent p-8 md:p-12"
                         >
-                            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+                            <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
                                 <div>
-                                    <div className="flex items-center gap-2 mb-2">
+                                    <div className="mb-2 flex items-center gap-2">
                                         <Globe className="h-5 w-5 text-destructive" />
-                                        <span className="font-heading text-sm uppercase tracking-widest text-destructive">
+                                        <span className="font-heading text-sm tracking-widest text-destructive uppercase">
                                             September 26-27, 2026
                                         </span>
                                     </div>
-                                    <h3 className="font-heading text-3xl md:text-4xl font-bold uppercase italic text-white mb-4">
+                                    <h3 className="mb-4 font-heading text-3xl font-bold text-white uppercase italic md:text-4xl">
                                         Join Us in Le Mans
                                     </h3>
-                                    <p className="text-muted-foreground max-w-xl">
-                                        Experience the 24 Heures Camions firsthand. Partner with Jenkins Motorsports for exclusive
-                                        trackside access and B2B networking opportunities.
+                                    <p className="max-w-xl text-muted-foreground">
+                                        Experience the 24 Heures Camions
+                                        firsthand. Partner with Jenkins
+                                        Motorsports for exclusive trackside
+                                        access and B2B networking opportunities.
                                     </p>
                                 </div>
                                 <div className="flex gap-4">
                                     <Button
-                                        className="bg-destructive text-white font-heading font-bold uppercase px-8 py-6 hover:bg-white hover:text-destructive transition-colors"
+                                        className="bg-destructive px-8 py-6 font-heading font-bold text-white uppercase transition-colors hover:bg-white hover:text-destructive"
                                         asChild
                                     >
                                         <Link href="/partners">
                                             Partner With Us
-                                            <ChevronRight className="h-5 w-5 ml-2" />
+                                            <ChevronRight className="ml-2 h-5 w-5" />
                                         </Link>
                                     </Button>
                                     <Button
                                         variant="outline"
-                                        className="border-white/30 text-white font-heading font-bold uppercase px-8 py-6 hover:bg-white hover:text-black transition-colors"
+                                        className="border-white/30 px-8 py-6 font-heading font-bold text-white uppercase transition-colors hover:bg-white hover:text-black"
                                         asChild
                                     >
                                         <Link href="/season">
@@ -792,7 +1001,6 @@ export default function LeMans() {
                                 </div>
                             </div>
                         </motion.section>
-
                     </div>
                 </div>
             </div>

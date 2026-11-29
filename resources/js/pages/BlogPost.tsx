@@ -1,9 +1,9 @@
-import { Button } from '@/components/ui/button';
-import LandingLayout from '@/layouts/LandingLayout';
 import { Link } from '@inertiajs/react';
 import { ArrowLeft, Calendar, Share2, Tag } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
 
 interface BlogPostProps {
     post: {
