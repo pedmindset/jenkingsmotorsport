@@ -104,6 +104,8 @@ Congratulations also to **Callum Eason**, who won the Division 2 title in the fi
 
 The #1 plate is coming home. Now we defend it.
 
+![David Jenkins and the Jenkins Motorsport team celebrate the 2026 British Truck Racing Championship in front of the #69 MAN TGX](/images/jenkins-2026-champion-team.webp "The Jenkins Motorsport team celebrates the 2026 title.")
+
 ## Frequently asked questions
 
 **Who won the 2026 British Truck Racing Championship?**

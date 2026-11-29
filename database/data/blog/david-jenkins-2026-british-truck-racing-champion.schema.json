@@ -28,10 +28,17 @@
           "description": "David Jenkins celebrates the 2026 British Truck Racing Championship title on the cab of the #69 MAN TGX at Brands Hatch",
           "caption": "David Jenkins celebrates the title at Brands Hatch. Photo: Az Edwards / AE-Photography.co.uk",
           "creditText": "Az Edwards / AE-Photography.co.uk"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://jenkinstrucksports.com/images/jenkins-2026-champion-team.webp",
+          "contentUrl": "https://jenkinstrucksports.com/images/jenkins-2026-champion-team.webp",
+          "description": "David Jenkins and the Jenkins Motorsport team celebrate the 2026 British Truck Racing Championship in front of the #69 MAN TGX",
+          "caption": "The Jenkins Motorsport team celebrates the 2026 title."
         }
       ],
       "datePublished": "2026-11-01T18:00:00+00:00",
-      "dateModified": "2026-11-30T00:00:00+00:00",
+      "dateModified": "2026-11-30T00:10:00+00:00",
       "author": {
         "@type": "SportsOrganization",
         "name": "Jenkins Motorsport",

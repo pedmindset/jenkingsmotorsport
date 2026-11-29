@@ -29,8 +29,11 @@ it('seeds the champion post by slug and is idempotent', function () {
         ->and($post->published_at)->not->toBeNull()
         ->and($post->image_path)->toBe('/images/jenkins-2026-champion-fireworks.webp')
         ->and($post->content)->toContain('/images/jenkins-2026-champion-trophy.webp')
+        ->and($post->content)->toContain('/images/jenkins-2026-champion-team.webp')
         ->and($post->content)->toContain('Photo: Az Edwards / AE-Photography.co.uk')
+        ->and($post->content)->toContain('The Jenkins Motorsport team celebrates the 2026 title.')
         ->and($post->content)->toContain('celebrates the 2026 British Truck Racing Championship title on the cab of the #69 MAN TGX at Brands Hatch')
+        ->and($post->content)->toContain('David Jenkins and the Jenkins Motorsport team celebrate the 2026 British Truck Racing Championship in front of the #69 MAN TGX')
         ->and($post->content)->not->toContain('PLACEHOLDER-title-photo')
         ->and($post->content)->not->toContain('EDITOR NOTES')
         ->and($post->content)->not->toContain('The fireworks over Brands Hatch')
@@ -57,6 +60,14 @@ it('seeds the champion post by slug and is idempotent', function () {
             ->where(
                 'schema.@graph.0.image.1.creditText',
                 'Az Edwards / AE-Photography.co.uk'
+            )
+            ->where(
+                'schema.@graph.0.image.2.caption',
+                'The Jenkins Motorsport team celebrates the 2026 title.'
+            )
+            ->where(
+                'schema.@graph.0.image.2.url',
+                fn ($url) => is_string($url) && str_contains($url, '/images/jenkins-2026-champion-team.webp')
             ));
 });
 
