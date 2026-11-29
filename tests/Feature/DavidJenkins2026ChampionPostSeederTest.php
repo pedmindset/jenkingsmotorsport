@@ -29,8 +29,12 @@ it('seeds the champion post by slug and is idempotent', function () {
         ->and($post->published_at)->not->toBeNull()
         ->and($post->image_path)->toBe('/images/jenkins-2026-champion-fireworks.webp')
         ->and($post->content)->toContain('/images/jenkins-2026-champion-trophy.webp')
+        ->and($post->content)->toContain('Photo: Az Edwards / AE-Photography.co.uk')
+        ->and($post->content)->toContain('celebrates the 2026 British Truck Racing Championship title on the cab of the #69 MAN TGX at Brands Hatch')
         ->and($post->content)->not->toContain('PLACEHOLDER-title-photo')
         ->and($post->content)->not->toContain('EDITOR NOTES')
+        ->and($post->content)->not->toContain('The fireworks over Brands Hatch')
+        ->and($post->content)->not->toContain('trophy in the garage')
         ->and($post->content)->toContain('#69 MAN TGX')
         ->and($post->tags)->toHaveCount(2);
 
@@ -40,7 +44,20 @@ it('seeds the champion post by slug and is idempotent', function () {
             ->component('BlogPost')
             ->where('post.slug', DavidJenkins2026ChampionPostSeeder::SLUG)
             ->where('meta.title', 'David Jenkins: 2026 British Truck Racing Champion')
-            ->has('schema.@graph'));
+            ->where(
+                'meta.image_alt',
+                'David Jenkins and the #69 MAN TGX on track at Brands Hatch, 2026 BTRC finale'
+            )
+            ->where('meta.image_credit', 'Photo: Graham Holbon / holbonphotography.com')
+            ->has('schema.@graph')
+            ->where(
+                'schema.@graph.0.image.0.caption',
+                'Photo: Graham Holbon / holbonphotography.com'
+            )
+            ->where(
+                'schema.@graph.0.image.1.creditText',
+                'Az Edwards / AE-Photography.co.uk'
+            ));
 });
 
 it('seeds final 2026 standings and championship career highlight idempotently', function () {

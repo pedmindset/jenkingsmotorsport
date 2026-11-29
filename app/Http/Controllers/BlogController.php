@@ -84,7 +84,9 @@ class BlogController extends Controller
             ->where('published_at', '<=', now())
             ->firstOrFail();
 
-        $metaTitle = $post->slug === 'david-jenkins-2026-british-truck-racing-champion'
+        $isChampionPost = $post->slug === 'david-jenkins-2026-british-truck-racing-champion';
+
+        $metaTitle = $isChampionPost
             ? 'David Jenkins: 2026 British Truck Racing Champion'
             : $post->title;
 
@@ -94,6 +96,12 @@ class BlogController extends Controller
                 'title' => $metaTitle,
                 'description' => $post->excerpt,
                 'image' => PublicMediaUrl::absoluteUrl($post->image_path),
+                'image_alt' => $isChampionPost
+                    ? 'David Jenkins and the #69 MAN TGX on track at Brands Hatch, 2026 BTRC finale'
+                    : null,
+                'image_credit' => $isChampionPost
+                    ? 'Photo: Graham Holbon / holbonphotography.com'
+                    : null,
             ],
             'schema' => $this->schemaForPost($post),
         ]);
@@ -128,12 +136,34 @@ class BlogController extends Controller
                         ?? $post->published_at->toIso8601String();
                 }
 
-                $imageUrl = PublicMediaUrl::absoluteUrl($post->image_path);
-                if (is_string($imageUrl) && $imageUrl !== '') {
+                $coverUrl = PublicMediaUrl::absoluteUrl($post->image_path);
+
+                if (isset($node['image']) && is_array($node['image']) && $node['image'] !== []) {
+                    foreach ($node['image'] as &$imageNode) {
+                        if (! is_array($imageNode)) {
+                            continue;
+                        }
+
+                        foreach (['url', 'contentUrl'] as $key) {
+                            if (! isset($imageNode[$key]) || ! is_string($imageNode[$key])) {
+                                continue;
+                            }
+
+                            $path = parse_url($imageNode[$key], PHP_URL_PATH);
+                            if (is_string($path) && $path !== '') {
+                                $absolute = PublicMediaUrl::absoluteUrl($path);
+                                if (is_string($absolute) && $absolute !== '') {
+                                    $imageNode[$key] = $absolute;
+                                }
+                            }
+                        }
+                    }
+                    unset($imageNode);
+                } elseif (is_string($coverUrl) && $coverUrl !== '') {
                     $node['image'] = [
                         [
                             '@type' => 'ImageObject',
-                            'url' => $imageUrl,
+                            'url' => $coverUrl,
                         ],
                     ];
                 }

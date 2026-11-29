@@ -37,11 +37,11 @@ class DavidJenkins2026ChampionPostSeeder extends Seeder
         $content = <<<'CHAMPION_MARKDOWN'
 David Jenkins won the 2026 British Truck Racing Championship Division 1 title on Sunday 1 November at Brands Hatch. In the #69 MAN TGX, he clinched it with two races to spare after a Saturday double and fifth in Sunday's first race. It is his first crown since 2011, by 32.5 points over Stuart Oliver.
 
-The fireworks over Brands Hatch were meant for the whole crowd. This year, some of them felt like they were for the #69.
+On Saturday 31 October the #69 led a pack through a Brands Hatch corner — the kind of pace that set up the title run the following day.
 
 In February we called 2026 [the reset](https://jenkinstrucksports.com/blog/the-reset-why-2026-is-the-year-of-the-predator). We said the focus was the #1 plate. The Man in Black delivered.
 
-![David Jenkins celebrates the 2026 British Truck Racing Championship title](/images/jenkins-2026-champion-trophy.webp)
+![David Jenkins celebrates the 2026 British Truck Racing Championship title on the cab of the #69 MAN TGX at Brands Hatch](/images/jenkins-2026-champion-trophy.webp "David Jenkins celebrates the title at Brands Hatch. Photo: Az Edwards / AE-Photography.co.uk")
 
 ## How did David Jenkins win the 2026 BTRC title?
 
