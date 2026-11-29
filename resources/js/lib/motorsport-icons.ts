@@ -87,10 +87,8 @@ const MOTORSPORT_LUCIDE_ICONS: Record<string, LucideIcon> = {
 /**
  * Resolves a stored icon key to a Lucide icon component.
  */
-export function motorsportLucideIcon(
-    key: string | undefined | null,
-): LucideIcon {
-    if (!key) {
+export function motorsportLucideIcon(key: string | undefined | null): LucideIcon {
+    if (! key) {
         return Circle;
     }
 

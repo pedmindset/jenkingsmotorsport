@@ -261,20 +261,13 @@ export type LeMansJourneyLocation = {
     description: string;
 };
 
-export type LeMansLocationRuntime = LeMansJourneyLocation & {
-    iconComponent: LucideIcon;
-};
+export type LeMansLocationRuntime = LeMansJourneyLocation & { iconComponent: LucideIcon };
 
 export type LeMansContent = {
     journey_locations?: { locations: LeMansJourneyLocation[] };
     circuit_features?: { items: Array<{ name: string; description: string }> };
     technical_focus?: {
-        items: Array<{
-            icon: string;
-            title: string;
-            description: string;
-            color: string;
-        }>;
+        items: Array<{ icon: string; title: string; description: string; color: string }>;
     };
     event_schema?: Record<string, unknown>;
 };

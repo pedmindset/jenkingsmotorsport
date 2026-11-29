@@ -1,8 +1,4 @@
-import type {
-    NavLinkEntry,
-    NavLinkGroup,
-    NavLinkLeaf,
-} from '@/types/motorsport';
+import type { NavLinkEntry, NavLinkGroup, NavLinkLeaf } from '@/types/motorsport';
 
 /**
  * Determines whether a navigation entry is a grouped submenu.
@@ -39,10 +35,7 @@ export function flattenNavLeaves(entries: NavLinkEntry[]): NavLinkLeaf[] {
 /**
  * Normalizes CMS `nav_links` JSON: supports legacy flat arrays and newer grouped entries.
  */
-export function normalizeNavEntries(
-    raw: unknown,
-    fallback: NavLinkEntry[],
-): NavLinkEntry[] {
+export function normalizeNavEntries(raw: unknown, fallback: NavLinkEntry[]): NavLinkEntry[] {
     if (!Array.isArray(raw) || raw.length === 0) {
         return fallback;
     }

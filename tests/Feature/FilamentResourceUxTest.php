@@ -234,7 +234,7 @@ it('can save an edited standing row', function (): void {
         ->call('save')
         ->assertHasNoFormErrors();
 
-    expect($standing->fresh()->points)->toBe(55.0);
+    expect($standing->fresh()->points)->toBe(55);
 });
 
 it('rejects creating a video gallery item without an embed URL', function (): void {
