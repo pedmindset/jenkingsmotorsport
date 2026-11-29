@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
         $this->call(AdminUserSeeder::class);
         $this->call(MotorsportContentSeeder::class);
         $this->call(BlogSeeder::class);
+        $this->call(DavidJenkins2026ChampionPostSeeder::class);
     }
 }

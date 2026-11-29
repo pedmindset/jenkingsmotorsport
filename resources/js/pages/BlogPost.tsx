@@ -11,16 +11,26 @@ interface BlogPostProps {
         title: string;
         slug: string;
         content: string;
+        excerpt?: string | null;
         image_path: string | null;
         video_url: string | null;
         published_at: string;
         category: { name: string; slug: string } | null;
         tags: { name: string; slug: string }[];
     };
+    meta?: {
+        title?: string;
+        description?: string;
+        image?: string;
+    };
+    schema?: object | null;
 }
 
-export default function BlogPost({ post }: BlogPostProps) {
-    const seoDescription = post.content.replace(/<[^>]*>?/gm, '').substring(0, 160) + '...';
+export default function BlogPost({ post, meta, schema }: BlogPostProps) {
+    const seoDescription =
+        meta?.description
+        ?? post.excerpt
+        ?? (post.content.replace(/<[^>]*>?/gm, '').substring(0, 160) + '...');
 
     const ImageRenderer = ({ src, alt }: { src?: string; alt?: string }) => {
         if (!src) return null;
@@ -51,8 +61,11 @@ export default function BlogPost({ post }: BlogPostProps) {
 
     return (
         <LandingLayout
-            title={post.title}
+            title={meta?.title ?? post.title}
             description={seoDescription}
+            image={meta?.image ?? post.image_path ?? undefined}
+            type="article"
+            schema={schema ?? undefined}
         >
 
             <div className="relative pt-32 pb-12 md:pt-48 md:pb-20 bg-black">

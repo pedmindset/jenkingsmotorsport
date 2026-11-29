@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Season;
 use Database\Seeders\MotorsportContentSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -86,7 +87,7 @@ it('exposes scheduled races in the season payload', function () {
 it('orders race events on the season model', function () {
     $this->seed(MotorsportContentSeeder::class);
 
-    $season = \App\Models\Season::query()->where('slug', '2026-btrc')->firstOrFail();
+    $season = Season::query()->where('slug', '2026-btrc')->firstOrFail();
 
     expect($season->raceEvents)->toHaveCount(7);
     expect($season->raceEvents->first()->event_code)->toBe('01');
@@ -97,28 +98,29 @@ it('exposes driver profile image urls and points in seeded standings payloads', 
 
     $this->get(route('season.show', ['season' => '2026-btrc']))->assertInertia(fn (Assert $page) => $page
         ->component('Season2026')
-        ->where('standingTable.standingStatus', 'provisional')
+        ->where('standingTable.standingStatus', 'final')
         ->where('standingTable.standings.0.rank', 1)
-        ->where('standingTable.standings.0.name', 'Stuart Oliver')
-        ->where('standingTable.standings.0.points', 78)
-        ->where('standingTable.standings.0.profileImage', '/storage/drivers/STUART%20OLIVER.jpg')
-        ->where('standingTable.standings.2.name', 'David Jenkins')
-        ->where('standingTable.standings.2.points', 76)
-        ->where('standingTable.standings.10.name', 'Nathan Smith')
-        ->where('standingTable.standings.10.points', 38)
-        ->where('standingTable.standings.11.name', 'Simon Reid')
-        ->where('standingTable.standings.11.points', 16));
+        ->where('standingTable.standings.0.name', 'David Jenkins')
+        ->where('standingTable.standings.0.points', 506.5)
+        ->where('standingTable.standings.0.profileImage', '/storage/drivers/DAVID%20JENKINS.png')
+        ->where('standingTable.standings.1.name', 'Stuart Oliver')
+        ->where('standingTable.standings.1.points', 474)
+        ->where('standingTable.standings.10.name', 'Terry Gibbon')
+        ->where('standingTable.standings.10.points', 127)
+        ->where('standingTable.standings.11.name', 'Richard Collett')
+        ->where('standingTable.standings.11.points', 92));
 
     $this->get('/championship')->assertInertia(fn (Assert $page) => $page
         ->component('Championship')
         ->where('standingSeasons.0.year', '2026')
         ->where('standingSeasons.0.isActive', true)
-        ->where('standingSeasons.0.standings.0.name', 'Stuart Oliver')
-        ->where('standingSeasons.0.standings.0.points', 78)
-        ->where('standingSeasons.0.standings.1.name', 'Michael Oliver')
-        ->where('standingSeasons.0.standings.1.points', 78)
-        ->where('standingSeasons.0.standings.2.name', 'David Jenkins')
-        ->where('standingSeasons.0.standings.2.points', 76)
+        ->where('standingSeasons.0.divisionLabel', 'Final')
+        ->where('standingSeasons.0.standings.0.name', 'David Jenkins')
+        ->where('standingSeasons.0.standings.0.points', 506.5)
+        ->where('standingSeasons.0.standings.1.name', 'Stuart Oliver')
+        ->where('standingSeasons.0.standings.1.points', 474)
+        ->where('standingSeasons.0.standings.2.name', 'Michael Oliver')
+        ->where('standingSeasons.0.standings.2.points', 394)
         ->where('standingSeasons.1.year', '2025')
         ->where('standingSeasons.1.isActive', false)
         ->where('standingSeasons.1.standingStatus', 'final')

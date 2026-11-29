@@ -1,0 +1,161 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "@id": "https://jenkinstrucksports.com/blog/david-jenkins-2026-british-truck-racing-champion#article",
+      "headline": "THE CROWN: David Jenkins Is the 2026 British Truck Racing Champion",
+      "alternativeHeadline": "David Jenkins: 2026 British Truck Racing Champion",
+      "description": "David Jenkins won the 2026 BTRC Division 1 title at Brands Hatch on 1 November, 32.5 points clear of Stuart Oliver. His first crown since 2011.",
+      "url": "https://jenkinstrucksports.com/blog/david-jenkins-2026-british-truck-racing-champion",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://jenkinstrucksports.com/blog/david-jenkins-2026-british-truck-racing-champion"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://jenkinstrucksports.com/images/jenkins-2026-champion-fireworks.webp"
+        }
+      ],
+      "datePublished": "2026-11-01T18:00:00+00:00",
+      "dateModified": "2026-11-29T23:30:00+00:00",
+      "author": {
+        "@type": "SportsOrganization",
+        "name": "Jenkins Motorsport",
+        "alternateName": [
+          "Jenkins Motorsports",
+          "Jenkins MotorSport",
+          "Jenkins Trucksport"
+        ],
+        "url": "https://jenkinstrucksports.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jenkinstrucksports.com/apple-touch-icon.png"
+        },
+        "sameAs": [
+          "https://www.instagram.com/jenkinsmotorsportdevelopment/",
+          "https://www.facebook.com/jenkins.trucksport/"
+        ]
+      },
+      "publisher": {
+        "@type": "SportsOrganization",
+        "name": "Jenkins Motorsport",
+        "alternateName": [
+          "Jenkins Motorsports",
+          "Jenkins MotorSport",
+          "Jenkins Trucksport"
+        ],
+        "url": "https://jenkinstrucksports.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jenkinstrucksports.com/apple-touch-icon.png"
+        },
+        "sameAs": [
+          "https://www.instagram.com/jenkinsmotorsportdevelopment/",
+          "https://www.facebook.com/jenkins.trucksport/"
+        ]
+      },
+      "articleSection": "Racing News",
+      "keywords": [
+        "David Jenkins British Truck Racing Champion",
+        "BTRC 2026 champion",
+        "British Truck Racing Championship 2026",
+        "Brands Hatch Trucks and Fireworks 2026",
+        "#69 MAN TGX"
+      ],
+      "about": [
+        {
+          "@type": "Person",
+          "name": "David Jenkins",
+          "url": "https://btrc.co/drivers/david-jenkins/"
+        },
+        {
+          "@type": "SportsEvent",
+          "name": "2026 British Truck Racing Championship",
+          "url": "https://btrc.co/",
+          "startDate": "2026-04-04",
+          "endDate": "2026-11-01",
+          "location": {
+            "@type": "Place",
+            "name": "Brands Hatch",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kent",
+              "addressCountry": "GB"
+            }
+          }
+        }
+      ],
+      "citation": [
+        "https://btrc.co/standings/",
+        "https://btrc.co/david-jenkins-charges-to-division-1-title-glory/",
+        "https://btrc.co/david-jenkins-revels-in-long-awaited-title-success/",
+        "https://www.msv.com/news/2026/nov/1/british-truck-racing-jenkins-crowned-btrc-champion-for-the-second-time",
+        "https://www.msv.com/news/2026/oct/31/trucksfireworkssat26",
+        "https://www.brandshatch.co.uk/news/2026/nov/1/trucks-and-fireworks-weekend-ends-with-a-bang-at-brands-hatch",
+        "https://btrc.co/le-mans-set-to-host-penultimate-division-1-showdown/",
+        "https://btrc.co/jenkins-trucksport-scoop-team-of-the-weekend-award-at-le-mans/"
+      ],
+      "isPartOf": {
+        "@type": "Blog",
+        "name": "Paddock Pass",
+        "url": "https://jenkinstrucksports.com/blog"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          "article p:first-of-type"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jenkinstrucksports.com/blog/david-jenkins-2026-british-truck-racing-champion#faq",
+      "url": "https://jenkinstrucksports.com/blog/david-jenkins-2026-british-truck-racing-champion",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who won the 2026 British Truck Racing Championship?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "David Jenkins won the 2026 British Truck Racing Championship Division 1 title, driving the #69 MAN TGX for Jenkins Motorsport. He clinched the championship at Brands Hatch on Sunday 1 November 2026 with two races to spare. It is his second Division 1 title, and his first since 2011."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When and where did David Jenkins clinch the 2026 BTRC title?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jenkins sealed the title on Sunday 1 November 2026 at the Trucks and Fireworks finale at Brands Hatch. After winning both Saturday races, fifth place in Sunday's first race was enough to put the championship beyond reach, with two races still to run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What were the official 2026 BTRC Division 1 standings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official final standings published by the British Truck Racing Championship list David Jenkins first on 506.5 points, Stuart Oliver second on 474 points, and Michael Oliver third on 394 points. Jenkins's winning margin was 32.5 points."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Did the 2026 Le Mans truck racing round count toward the BTRC title?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 26\u201327 September meeting at the Circuit Bugatti, Le Mans, was the penultimate championship round and awarded Division 1 points. Jenkins scored a brace of podiums there and led the standings into the Brands Hatch finale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many British Truck Racing Championship titles has David Jenkins won?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two. Jenkins first won the BTRC Division 1 title in 2011 and added a second crown in 2026, fifteen years later. In the seasons between, he finished in the top three overall five years in a row, including third in 2025 with 413 points."
+          }
+        }
+      ]
+    }
+  ]
+}

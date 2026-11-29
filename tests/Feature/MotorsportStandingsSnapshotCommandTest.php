@@ -105,7 +105,7 @@ it('does not write standings during snapshot dry run', function () {
         ->firstOrFail();
 
     expect($row->rank)->toBe(99)
-        ->and($row->points)->toBe(0);
+        ->and($row->points)->toBe(0.0);
 });
 
 it('reports missing driver slugs during snapshot import', function () {

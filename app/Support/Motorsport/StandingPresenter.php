@@ -13,7 +13,7 @@ class StandingPresenter
 {
     /**
      * @param  Collection<int, Standing>  $rows  Already ordered (e.g. by rank).
-     * @return list<array{rank: int, name: string, truck: string, points: int, isJenkins: bool, racingNumber: string|null, profileImage: string|null}>
+     * @return list<array{rank: int, name: string, truck: string, points: float, isJenkins: bool, racingNumber: string|null, profileImage: string|null}>
      */
     public static function toStandingRows(Collection $rows): array
     {
@@ -29,7 +29,7 @@ class StandingPresenter
                 'rank' => $row->rank,
                 'name' => $driver->name,
                 'truck' => (string) $driver->truck_model,
-                'points' => $row->points,
+                'points' => (float) $row->points,
                 'isJenkins' => (bool) $driver->is_team_driver,
                 'racingNumber' => $driver->racing_number,
                 'profileImage' => filled($driver->profile_image_path)

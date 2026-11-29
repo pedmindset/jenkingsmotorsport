@@ -7,10 +7,17 @@ use App\Models\Category;
 use App\Models\Tag;
 use App\Support\PublicMediaUrl;
 use Inertia\Inertia;
+use Inertia\Response;
 
+/**
+ * Public Paddock Pass blog listing and single-post pages.
+ */
 class BlogController extends Controller
 {
-    public function index()
+    /**
+     * Render the published blog index.
+     */
+    public function index(): Response
     {
         return Inertia::render('Blog', [
             'posts' => BlogPost::with(['category', 'tags'])
@@ -26,7 +33,10 @@ class BlogController extends Controller
         ]);
     }
 
-    public function showByCategory(Category $category)
+    /**
+     * Render published posts filtered by category.
+     */
+    public function showByCategory(Category $category): Response
     {
         return Inertia::render('Blog', [
             'posts' => $category->posts()
@@ -43,7 +53,10 @@ class BlogController extends Controller
         ]);
     }
 
-    public function showByTag(Tag $tag)
+    /**
+     * Render published posts filtered by tag.
+     */
+    public function showByTag(Tag $tag): Response
     {
         return Inertia::render('Blog', [
             'posts' => $tag->posts()
@@ -60,7 +73,10 @@ class BlogController extends Controller
         ]);
     }
 
-    public function show($slug)
+    /**
+     * Render a single published blog post by slug, including optional JSON-LD.
+     */
+    public function show(string $slug): Response
     {
         $post = BlogPost::with(['category', 'tags'])
             ->where('slug', $slug)
@@ -68,17 +84,70 @@ class BlogController extends Controller
             ->where('published_at', '<=', now())
             ->firstOrFail();
 
+        $metaTitle = $post->slug === 'david-jenkins-2026-british-truck-racing-champion'
+            ? 'David Jenkins: 2026 British Truck Racing Champion'
+            : $post->title;
+
         return Inertia::render('BlogPost', [
             'post' => $this->transformPost($post, true),
             'meta' => [
-                'title' => $post->title,
+                'title' => $metaTitle,
                 'description' => $post->excerpt,
                 'image' => PublicMediaUrl::absoluteUrl($post->image_path),
             ],
+            'schema' => $this->schemaForPost($post),
         ]);
     }
 
-    private function transformPost($post, $full = false)
+    /**
+     * Load optional per-post JSON-LD from database/data/blog/{slug}.schema.json.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function schemaForPost(BlogPost $post): ?array
+    {
+        $path = database_path('data/blog/'.$post->slug.'.schema.json');
+        if (! is_file($path)) {
+            return null;
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+        if (! is_array($decoded)) {
+            return null;
+        }
+
+        if (isset($decoded['@graph']) && is_array($decoded['@graph'])) {
+            foreach ($decoded['@graph'] as &$node) {
+                if (! is_array($node) || ($node['@type'] ?? null) !== 'NewsArticle') {
+                    continue;
+                }
+
+                if ($post->published_at !== null) {
+                    $node['datePublished'] = $post->published_at->toIso8601String();
+                    $node['dateModified'] = $post->updated_at?->toIso8601String()
+                        ?? $post->published_at->toIso8601String();
+                }
+
+                $imageUrl = PublicMediaUrl::absoluteUrl($post->image_path);
+                if (is_string($imageUrl) && $imageUrl !== '') {
+                    $node['image'] = [
+                        [
+                            '@type' => 'ImageObject',
+                            'url' => $imageUrl,
+                        ],
+                    ];
+                }
+            }
+            unset($node);
+        }
+
+        return $decoded;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function transformPost(BlogPost $post, bool $full = false): array
     {
         $imagePath = PublicMediaUrl::browserPath($post->image_path);
         $data = [

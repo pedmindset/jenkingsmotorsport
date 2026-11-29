@@ -12,6 +12,11 @@ type ChampionshipPageProps = PageProps & {
     standingSeasons: StandingSeasonPayload[];
     careerResults: CareerResultRow[];
     contenders2026: ContenderRow[];
+    meta?: {
+        title?: string;
+        description?: string;
+        image?: string;
+    };
 };
 
 function podiumCardClassNames(rank: number): string {
@@ -63,7 +68,7 @@ function podiumOrdinal(rank: number): string {
 }
 
 export default function Championship() {
-    const { standingSeasons, careerResults, contenders2026 } = usePage<ChampionshipPageProps>().props;
+    const { standingSeasons, careerResults, contenders2026, meta: pageMeta } = usePage<ChampionshipPageProps>().props;
 
     const activeSeasonDefaultYear = useMemo(() => {
         const flagged = standingSeasons.find((s) => s.isActive)?.year;
@@ -90,9 +95,9 @@ export default function Championship() {
 
     return (
         <LandingLayout
-            title="Championship | The Leaderboard"
-            description="The Leaderboard. Numbers Don't Lie. Grit Doesn't Quit. Follow the 2026 British Truck Racing Championship standings and history."
-            image="/images/dave_standing_and_lifting_trophy_as_first_with_the_other_winners.jpg"
+            title={pageMeta?.title ?? 'Championship | 2026 British Truck Racing Champions'}
+            description={pageMeta?.description ?? "David Jenkins is the 2026 British Truck Racing Champion. Final Division 1 standings, career results, and the #69's path from five straight podiums to a second title."}
+            image={pageMeta?.image ?? '/images/jenkins-2026-champion-trophy.webp'}
         >
             <div className="bg-black min-h-screen">
 
@@ -100,7 +105,7 @@ export default function Championship() {
                 <div className="relative pt-32 pb-24 overflow-hidden">
                     <div
                         className="absolute inset-0 bg-cover bg-center opacity-50"
-                        style={{ backgroundImage: 'url("/images/dave_standing_and_lifting_trophy_as_first_with_the_other_winners.jpg")' }}
+                        style={{ backgroundImage: 'url("/images/jenkins-2026-champion-trophy.webp")' }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-black via-black/65 to-black" />
 
@@ -111,15 +116,29 @@ export default function Championship() {
                             transition={{ duration: 0.6 }}
                             className="max-w-4xl mx-auto"
                         >
-                            <span className="font-heading text-sm uppercase tracking-[0.3em] text-primary mb-6 block">
-                                The Leaderboard
+                            <span className="font-heading text-sm uppercase tracking-[0.3em] text-primary mb-4 block">
+                                2026 BTRC Division 1
                             </span>
+                            <div className="mx-auto mb-8 max-w-3xl border border-primary/40 bg-primary/10 px-6 py-4">
+                                <h2 className="font-heading text-2xl md:text-3xl font-black uppercase italic text-white">
+                                    David Jenkins — British Champion
+                                </h2>
+                                <p className="mt-2 text-sm md:text-base text-muted-foreground">
+                                    506.5 points. 32.5 clear of Stuart Oliver. Title sealed at Brands Hatch on 1 November, with two races to spare. First crown since 2011.
+                                </p>
+                                <Link
+                                    href="/blog/david-jenkins-2026-british-truck-racing-champion"
+                                    className="mt-3 inline-flex items-center gap-1 text-sm font-bold uppercase tracking-widest text-primary hover:text-white"
+                                >
+                                    Read THE CROWN <ChevronRight className="h-4 w-4" />
+                                </Link>
+                            </div>
                             <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-black uppercase italic text-white mb-6 leading-none">
                                 Numbers Don't Lie.<br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">Grit Doesn't Quit.</span>
                             </h1>
                             <p className="font-heading font-bold text-xl md:text-2xl text-muted-foreground uppercase tracking-wide max-w-3xl mx-auto">
-                                Twenty-five years at the limit. One goal remains.
+                                Twenty-five years at the limit. The #1 plate is back.
                             </p>
                         </motion.div>
                     </div>
@@ -412,7 +431,7 @@ export default function Championship() {
                             </div>
 
                             {/* Year-by-Year Grid */}
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
                                 {careerResults.map((item, index) => (
                                     <motion.div
                                         key={String(item.year)}
@@ -446,25 +465,29 @@ export default function Championship() {
                                 <p className="text-white/80 leading-relaxed">
                                     Dave's tenacity is legendary. In the 2025 campaign, despite mechanical setbacks mid-season,
                                     he clawed back points through sheer technical intuition. He doesn't just drive the truck; he <em>feels</em> every vibration in the chassis.
-                                    That molecular understanding is why he has remained in the <strong className="text-primary">Top 3 for five consecutive years</strong>.
+                                    That molecular understanding is why he remained in the <strong className="text-primary">Top 3 for five consecutive years</strong>.
+                                    Five straight seasons in the top three ended the only way they should have: with a second British championship in 2026.
                                 </p>
                             </div>
                         </section>
 
-                        {/* Section 03: 2026 The New War */}
+                        {/* Section 03: 2026 title result */}
                         <section className="mb-32">
                             <div className="mb-12">
                                 <span className="font-heading text-primary text-sm uppercase tracking-[0.3em] mb-2 block">03</span>
                                 <h2 className="font-heading text-4xl md:text-5xl font-black uppercase italic text-white mb-4">
-                                    2026: The New <span className="text-destructive">War</span>
+                                    2026: The Title Is <span className="text-primary">Won</span>
                                 </h2>
+                                <p className="max-w-3xl text-muted-foreground mb-4">
+                                    The fight with Stuart Oliver went all the way to Brands Hatch. Jenkins arrived in Kent leading the championship, won both Saturday races, and sealed the crown with fifth place on Sunday morning. Michael Oliver completed the official podium. The 2026 contenders&apos; board comes down. The #1 plate goes up.
+                                </p>
                                 <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                                     <span className="flex items-center gap-2">
                                         <Calendar className="h-4 w-4 text-primary" />
-                                        <strong className="text-white">Round 1:</strong> Brands Hatch, April 4–5
+                                        <strong className="text-white">Next up:</strong> Brands Hatch, 3–4 April 2027
                                     </span>
                                     <span className="text-white/20">|</span>
-                                    <span className="uppercase tracking-widest text-amber-500">Pre-Season Prep</span>
+                                    <span className="uppercase tracking-widest text-primary">Season Complete</span>
                                 </div>
                             </div>
 

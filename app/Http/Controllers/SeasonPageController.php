@@ -10,6 +10,7 @@ use App\Support\Motorsport\InertiaRaceTransformer;
 use App\Support\Motorsport\StandingPresenter;
 use App\Support\PublicMediaUrl;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,6 +49,12 @@ class SeasonPageController extends Controller
         }
 
         $standingStatus = $standingRows->first()?->status ?? 'entered';
+        /** @var array<string, mixed> $seasonMeta */
+        $seasonMeta = is_array($season->meta) ? $season->meta : [];
+        /** @var array<string, mixed>|null $resultBanner */
+        $resultBanner = is_array($seasonMeta['result_banner'] ?? null) ? $seasonMeta['result_banner'] : null;
+        /** @var array<string, mixed>|null $hero */
+        $hero = is_array($seasonMeta['hero'] ?? null) ? $seasonMeta['hero'] : null;
 
         return Inertia::render('Season2026', [
             'season' => [
@@ -56,6 +63,8 @@ class SeasonPageController extends Controller
                 'title' => $season->title,
                 'objectives' => $season->objectives ?? [],
                 'previousSeasonBanner' => $season->previous_season_banner,
+                'resultBanner' => $resultBanner,
+                'hero' => $hero,
             ],
             'races' => $races,
             'standingTable' => [
@@ -65,9 +74,9 @@ class SeasonPageController extends Controller
             ],
             'roundResults' => $roundResults,
             'meta' => [
-                'title' => "{$season->year} Season | The Pursuit of the #1 Plate",
-                'description' => 'Race calendar, championship standings, and round-by-round results. Follow Jenkins Motorsports on track.',
-                'image' => '/images/dave_truck_on_racing_tracks_as_first.jpg',
+                'title' => (string) ($seasonMeta['page_title'] ?? "{$season->year} Season | The Pursuit of the #1 Plate"),
+                'description' => (string) ($seasonMeta['page_description'] ?? 'Race calendar, championship standings, and round-by-round results. Follow Jenkins Motorsports on track.'),
+                'image' => '/images/jenkins-2026-champion-fireworks.webp',
             ],
         ]);
     }
@@ -93,7 +102,7 @@ class SeasonPageController extends Controller
      */
     private static function roundPayloadForRaceEvent(RaceEvent $event, string $division): array
     {
-        /** @var \Illuminate\Support\Collection<int, RaceResult> $sorted */
+        /** @var Collection<int, RaceResult> $sorted */
         $sorted = $event->results
             ->where('division', $division)
             ->values()

@@ -26,7 +26,7 @@ class StandingsSnapshot
      *         driver_slug: string,
      *         driver_name: string,
      *         rank: int,
-     *         points: int,
+     *         points: float,
      *         division: string,
      *         status: string
      *     }>
@@ -71,7 +71,7 @@ class StandingsSnapshot
      * @return array{
      *     imported: int,
      *     skipped: list<string>,
-     *     rows: list<array{driver: string, rank: int, points: int, division: string, status: string}>
+     *     rows: list<array{driver: string, rank: int, points: float, division: string, status: string}>
      * }
      */
     public function importFromPayload(array $payload, bool $dryRun = false): array
@@ -109,7 +109,7 @@ class StandingsSnapshot
             $rows[] = [
                 'driver' => $driver->name,
                 'rank' => (int) $row['rank'],
-                'points' => (int) $row['points'],
+                'points' => (float) $row['points'],
                 'division' => (string) $row['division'],
                 'status' => (string) $row['status'],
             ];
@@ -127,7 +127,7 @@ class StandingsSnapshot
                 ],
                 [
                     'rank' => (int) $row['rank'],
-                    'points' => (int) $row['points'],
+                    'points' => (float) $row['points'],
                     'division' => (string) $row['division'],
                     'status' => (string) $row['status'],
                 ],
@@ -152,7 +152,7 @@ class StandingsSnapshot
      *         driver_slug: string,
      *         driver_name: string,
      *         rank: int,
-     *         points: int,
+     *         points: float,
      *         division: string,
      *         status: string
      *     }>
