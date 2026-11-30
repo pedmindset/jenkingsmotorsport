@@ -1,35 +1,49 @@
-import LandingLayout from '@/layouts/LandingLayout';
-import { Head, Link, usePage } from '@inertiajs/react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
-import { ArrowRight, Activity, Cpu, Wind, Gauge } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-
 import type { PageProps } from '@inertiajs/core';
-import type { HeadlineStat, SeasonRaceRow } from '@/types/motorsport';
+import { Link, usePage } from '@inertiajs/react';
+import { motion, useInView } from 'framer-motion';
+import { Activity, ArrowRight, Cpu, Gauge, Wind } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
+
+import type {
+    HomeCampaignCopy,
+    SeasonRaceRow,
+    TicketLink,
+} from '@/types/motorsport';
 
 type WelcomePageProps = PageProps & {
     appUrl: string;
     canRegister?: boolean;
-    homeRaces: SeasonRaceRow[];
     nextRace: SeasonRaceRow | null;
-    heroVideoUrl: string;
+    ticketLinks: TicketLink[];
+    partners: Array<{ name: string; logo: string | null }>;
+    shopUrl: string;
+    heroVideoUrl: string | null;
     countdownFallbackIso: string;
-    headlineStats: HeadlineStat[];
+    campaign: HomeCampaignCopy;
 };
 
 export default function Welcome() {
-    const { appUrl, nextRace, countdownFallbackIso, heroVideoUrl, headlineStats } = usePage<WelcomePageProps>().props;
+    const {
+        appUrl,
+        nextRace,
+        countdownFallbackIso,
+        campaign,
+        ticketLinks,
+        partners,
+        shopUrl,
+    } = usePage<WelcomePageProps>().props;
 
-    const primaryStat = headlineStats[0] ?? { value: '1,160', unit: 'BHP', label: 'Engine Output' };
-    const secondaryStat = headlineStats[1] ?? { value: '5,500', unit: 'Nm', label: 'Torque Peak' };
+    const targetDate = nextRace
+        ? new Date(nextRace.startsAt)
+        : new Date(countdownFallbackIso);
+    const displayDate = targetDate;
+    const targetTime = displayDate.getTime();
+    const [timeLeft, setTimeLeft] = useState(() => timeUntil(targetTime));
 
-    const targetDate = nextRace ? new Date(nextRace.startsAt) : new Date(countdownFallbackIso);
-    const displayDate = targetDate > new Date() ? targetDate : new Date(countdownFallbackIso);
-    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-
-    function calculateTimeLeft() {
-        const difference = +displayDate - +new Date();
+    function timeUntil(target: number) {
+        const difference = target - Date.now();
         if (difference > 0) {
             return {
                 days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -42,184 +56,245 @@ export default function Welcome() {
     }
 
     useEffect(() => {
-        const timer = setInterval(() => {
-            setTimeLeft(calculateTimeLeft());
-        }, 1000);
+        const tick = () => setTimeLeft(timeUntil(targetTime));
+        tick();
+        const timer = setInterval(tick, 1000);
         return () => clearInterval(timer);
-    }, [displayDate]);
+    }, [targetTime]);
 
     const timelineRef = useRef(null);
-    const isInView = useInView(timelineRef, { once: true, margin: "-100px" });
+    const isInView = useInView(timelineRef, { once: true, margin: '-100px' });
 
     const teamSchema = {
-        "@context": "https://schema.org",
-        "@type": "SportsTeam",
-        "name": "Jenkins Motorsport",
-        "url": appUrl,
-        "logo": `${appUrl}/images/Jenkins_logo_with_text_color_white.png`,
-        "athlete": [
+        '@context': 'https://schema.org',
+        '@type': 'SportsTeam',
+        name: 'Jenkins Motorsport',
+        url: appUrl,
+        logo: `${appUrl}/images/Jenkins_logo_with_text_color_white.png`,
+        athlete: [
             {
-                "@type": "Person",
-                "name": "Dave Jenkins",
-                "jobTitle": "Driver & Engineer"
-            }
+                '@type': 'Person',
+                name: 'Dave Jenkins',
+                jobTitle: 'Driver & Engineer',
+            },
         ],
-        "knowsAbout": "Truck Racing",
-        "foundingDate": "1984"
+        knowsAbout: 'Truck Racing',
+        foundingDate: '1984',
     };
 
     return (
         <LandingLayout
-            title="Jenkins Motorsports | The Architecture of Power"
-            description="1,160 BHP. 5,500 Nm Torque. 40 Years of DNA. Hunt the 2026 Title with Jenkins Motorsports."
-            image="/images/dave_truck_on_racing_tracks_as_first_2.jpg"
+            title={campaign.meta_title}
+            description={campaign.meta_description}
+            image={campaign.image}
             url={appUrl}
             schema={teamSchema}
         >
-            {/* 1. HERO COCKPIT: THE ARCHITECTURE OF POWER */}
-            <section className="relative h-[100dvh] w-full overflow-hidden bg-black">
-                {/* Video Background */}
-                <div className="absolute top-0 inset-0 z-0 select-none pointer-events-none">
-                    <iframe
-                        className="absolute top-1/2 left-1/2 w-[500%] h-[500%] -translate-x-1/2 -translate-y-1/2 opacity-60 object-cover landscape:w-[175%] landscape:h-[175%]"
-                        src={heroVideoUrl}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        title="Background Video"
+            <section className="relative min-h-[100dvh] w-full overflow-hidden bg-black">
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src={campaign.image}
+                        alt={campaign.headline}
+                        className="h-full w-full object-cover opacity-50"
                     />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-linear-to-b from-black/20 via-blue-950/20 to-black z-10" />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 z-10 mix-blend-overlay" />
+                    <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/55 to-black" />
                 </div>
 
-                {/* Content Layer */}
-                <div className="relative z-20 h-full container mx-auto px-4 md:px-6 flex flex-col justify-center">
-
-                    {/* Live Pulse Badge */}
-                    <div className="absolute top-32 right-4 md:right-6 flex items-center gap-2 bg-black/80 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
-                        <span className="relative flex h-3 w-3">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-3 w-3 bg-destructive"></span>
-                        </span>
-                        <div className="flex flex-col">
-                            <span className="text-destructive font-bold text-xs uppercase tracking-widest leading-none">Live Countdown</span>
-                            <span className="text-white font-mono text-xs leading-none mt-1">
-                                {(nextRace?.title ?? 'NEXT ROUND').toUpperCase()}: {timeLeft.days}D {timeLeft.hours}H {timeLeft.minutes}M
-                            </span>
-                        </div>
-                    </div>
-
+                <div className="relative z-20 container mx-auto flex min-h-[100dvh] flex-col justify-center px-4 pt-32 pb-16 md:px-6">
                     <div className="max-w-5xl">
-                        <motion.div
-                            initial={{ opacity: 0, y: 50 }}
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, ease: "easeOut" }}
+                            className="mb-4 font-heading text-sm tracking-[0.35em] text-primary uppercase"
                         >
-                            <h1 className="font-heading text-6xl md:text-8xl lg:text-9xl font-black italic uppercase text-white leading-[0.9] mb-6 tracking-tighter">
-                                The <span className="text-transparent bg-clip-text bg-linear-to-r from-white to-white/50">Architecture</span> <br />
-                                Of <span className="text-primary">Power</span>
-                            </h1>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.4, duration: 0.8 }}
-                            className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 border-l-4 border-primary pl-6"
-                        >
-                            <div className="space-y-1">
-                                <span className="block text-4xl font-heading font-black text-white italic">{primaryStat.value} <span className="text-primary text-xl not-italic">{primaryStat.unit}</span></span>
-                                <span className="block text-xs uppercase tracking-widest text-muted-foreground">{primaryStat.label}</span>
-                            </div>
-                            <div className="space-y-1">
-                                <span className="block text-4xl font-heading font-black text-white italic">{secondaryStat.value} <span className="text-primary text-xl not-italic">{secondaryStat.unit}</span></span>
-                                <span className="block text-xs uppercase tracking-widest text-muted-foreground">{secondaryStat.label}</span>
-                            </div>
-                            <p className="text-lg md:text-xl text-white/80 max-w-lg font-medium">
-                                40 Years of DNA. Experience the visceral intensity of the #69 MAN TGX as we hunt the 2026 Title.
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
+                            {campaign.eyebrow}
+                        </motion.p>
+                        <motion.h1
+                            initial={{ opacity: 0, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.8 }}
-                            className="mt-12"
+                            transition={{ duration: 0.7 }}
+                            className="mb-6 font-heading text-5xl leading-[0.9] font-black tracking-tighter text-white uppercase italic md:text-7xl lg:text-8xl"
                         >
-                            <Link href="/season" className="inline-flex group relative items-center justify-center -skew-x-12 bg-primary px-8 py-4 font-heading font-black uppercase italic tracking-widest text-white transition-all hover:bg-primary/90 hover:scale-105 shadow-[0_0_20px_rgba(37,99,235,0.5)]">
-                                <span className="skew-x-12 flex items-center gap-2">
-                                    Initiate 2026 Campaign <ArrowRight className="h-5 w-5" />
+                            {campaign.headline}
+                        </motion.h1>
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.3 }}
+                            className="max-w-2xl border-l-4 border-primary pl-6 text-lg font-medium text-white/85 md:text-xl"
+                        >
+                            {campaign.subheadline}
+                        </motion.p>
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.5 }}
+                            className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
+                        >
+                            <Link
+                                href={campaign.primary_cta_href}
+                                className="inline-flex -skew-x-12 items-center justify-center bg-primary px-8 py-4 font-heading font-black tracking-widest text-white uppercase italic shadow-[0_0_20px_rgba(37,99,235,0.5)] transition-all hover:bg-primary/90"
+                            >
+                                <span className="flex skew-x-12 items-center gap-2">
+                                    {campaign.primary_cta_label}{' '}
+                                    <ArrowRight className="h-5 w-5" />
+                                </span>
+                            </Link>
+                            <Link
+                                href={campaign.secondary_cta_href}
+                                className="inline-flex -skew-x-12 items-center justify-center border border-white/30 px-8 py-4 font-heading font-black tracking-widest text-white uppercase italic transition-all hover:bg-white hover:text-black"
+                            >
+                                <span className="skew-x-12">
+                                    {campaign.secondary_cta_label}
                                 </span>
                             </Link>
                         </motion.div>
+                        <p className="mt-6 text-xs tracking-widest text-white/50 uppercase">
+                            {campaign.image_credit}
+                        </p>
+                    </div>
+
+                    <div className="mt-12 max-w-4xl border border-white/10 bg-black/70 p-5 backdrop-blur-md md:p-6">
+                        <p className="font-heading text-xs tracking-[0.3em] text-primary uppercase">
+                            {campaign.countdown_label}
+                        </p>
+                        <p className="mt-2 font-heading text-4xl font-black text-white italic md:text-5xl">
+                            {String(timeLeft.days).padStart(2, '0')}
+                            <span className="ml-2 text-lg text-white/60 not-italic">
+                                days
+                            </span>
+                        </p>
+                        <p className="mt-1 font-mono text-sm text-white/70">
+                            {String(timeLeft.hours).padStart(2, '0')}h{' '}
+                            {String(timeLeft.minutes).padStart(2, '0')}m{' '}
+                            {String(timeLeft.seconds).padStart(2, '0')}s
+                            {nextRace ? ` · ${nextRace.date}` : ''}
+                        </p>
+                        <p className="mt-3 max-w-xl text-sm text-white/60">
+                            {campaign.countdown_note}
+                        </p>
+                        {ticketLinks.length > 0 && (
+                            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                                {ticketLinks.map((ticket) => (
+                                    <a
+                                        key={ticket.href}
+                                        href={ticket.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-xs font-bold tracking-widest text-primary uppercase hover:text-white"
+                                    >
+                                        Tickets · {ticket.label}
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                        <p className="mt-3 text-sm text-white/50">
+                            {campaign.ticket_note}
+                        </p>
                     </div>
                 </div>
+            </section>
 
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-white">System Scroll</span>
-                    <div className="h-12 w-[1px] bg-linear-to-b from-white to-transparent" />
+            <section className="bg-zinc-950 py-16">
+                <div className="container mx-auto grid grid-cols-2 gap-6 px-4 md:grid-cols-5 md:px-6">
+                    {campaign.facts.map((fact) => (
+                        <div
+                            key={fact.label}
+                            className="border border-white/10 p-4"
+                        >
+                            <span className="block font-heading text-3xl font-black text-white italic md:text-4xl">
+                                {fact.value}
+                            </span>
+                            <span className="mt-2 block text-xs tracking-widest text-muted-foreground uppercase">
+                                {fact.label}
+                            </span>
+                        </div>
+                    ))}
                 </div>
             </section>
 
             {/* 2. THE DYNASTY: PARALLEL EXCELLENCE */}
-            <section className="relative py-24 bg-zinc-950 overflow-hidden">
-                <div className="container px-4 md:px-6 mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 relative">
+            <section className="relative overflow-hidden bg-zinc-950 py-24">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="relative grid grid-cols-1 gap-0 lg:grid-cols-2">
                         {/* Connecting Line Graphic */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-primary rounded-full blur-[100px] z-10 hidden lg:block" />
+                        <div className="absolute top-1/2 left-1/2 z-10 hidden h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary blur-[100px] lg:block" />
 
                         {/* LEFT: LEGACY */}
-                        <div className="relative h-[600px] group overflow-hidden border-r-0 lg:border-r border-white/10">
+                        <div className="group relative h-[600px] overflow-hidden border-r-0 border-white/10 lg:border-r">
                             {/* Improved Overlay for Legibility */}
-                            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors z-10" />
-                            <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/10 z-10" />
+                            <div className="absolute inset-0 z-10 bg-black/40 transition-colors group-hover:bg-black/20" />
+                            <div className="absolute inset-0 z-10 bg-linear-to-t from-black/80 via-black/30 to-black/10" />
 
                             <img
                                 src="/images/tony_jenkins_championship_truck.jpg"
                                 alt="Tony Jenkins 1984"
-                                className="w-full h-full object-cover grayscale contrast-125 transition-transform duration-700 group-hover:scale-110"
+                                className="h-full w-full object-cover contrast-125 grayscale transition-transform duration-700 group-hover:scale-110"
                             />
-                            <div className="absolute bottom-12 left-8 md:left-12 z-20">
-                                <span className="block text-6xl font-heading font-black italic text-white/20 mb-2">1984</span>
-                                <h3 className="text-3xl font-heading font-bold uppercase text-white italic">The Origin</h3>
-                                <p className="text-white/90 font-medium mt-2 max-w-xs drop-shadow-md">Forged in raw iron. Tony Jenkins lays the foundation of a British motorsport legacy.</p>
+                            <div className="absolute bottom-12 left-8 z-20 md:left-12">
+                                <span className="mb-2 block font-heading text-6xl font-black text-white/20 italic">
+                                    1984
+                                </span>
+                                <h3 className="font-heading text-3xl font-bold text-white uppercase italic">
+                                    The Origin
+                                </h3>
+                                <p className="mt-2 max-w-xs font-medium text-white/90 drop-shadow-md">
+                                    Forged in raw iron. Tony Jenkins lays the
+                                    foundation of a British motorsport legacy.
+                                </p>
                             </div>
                         </div>
 
                         {/* RIGHT: MODERN */}
-                        <div className="relative h-[600px] group overflow-hidden">
+                        <div className="group relative h-[600px] overflow-hidden">
                             {/* Improved Overlay for Legibility */}
-                            <div className="absolute inset-0 bg-blue-900/40 group-hover:bg-blue-900/20 transition-colors z-10 mixed-blend-multiply" />
-                            <div className="absolute inset-0 bg-linear-to-t from-black/10 via-black/30 to-black/80 z-10" />
+                            <div className="mixed-blend-multiply absolute inset-0 z-10 bg-blue-900/40 transition-colors group-hover:bg-blue-900/20" />
+                            <div className="absolute inset-0 z-10 bg-linear-to-t from-black/10 via-black/30 to-black/80" />
 
                             <img
                                 src="/images/dave_truck_on_racing_tracks_as_first_2.jpg"
                                 alt="David Jenkins 2026"
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                             />
-                            <div className="absolute top-12 right-8 md:right-12 z-20 text-right">
-                                <span className="block text-6xl font-heading font-black italic text-primary/40 mb-2">2026</span>
-                                <h3 className="text-3xl font-heading font-bold uppercase text-white italic">The Evolution</h3>
-                                <p className="text-white/90 font-medium mt-2 max-w-xs ml-auto drop-shadow-md">Refined by telemetry. David Jenkins pushes the #69 MAN TGX into the digital age.</p>
+                            <div className="absolute top-12 right-8 z-20 text-right md:right-12">
+                                <span className="mb-2 block font-heading text-6xl font-black text-primary/40 italic">
+                                    2026
+                                </span>
+                                <h3 className="font-heading text-3xl font-bold text-white uppercase italic">
+                                    Champions
+                                </h3>
+                                <p className="mt-2 ml-auto max-w-xs font-medium text-white/90 drop-shadow-md">
+                                    The #1 plate is home. 506.5 points, sealed
+                                    at Brands Hatch. First title since 2011.
+                                </p>
                             </div>
                         </div>
 
                         {/* Center Badge */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 bg-black border-2 border-primary rotate-45 p-3 shadow-xl">
+                        <div className="absolute top-1/2 left-1/2 z-30 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 border-primary bg-black p-3 shadow-xl">
                             <div className="-rotate-45">
                                 <Activity className="h-8 w-8 text-white" />
                             </div>
                         </div>
                     </div>
 
-                    <div className="mt-16 text-center max-w-3xl mx-auto">
-                        <h2 className="text-4xl md:text-5xl font-heading font-black uppercase italic text-white mb-6">The Engineering Handshake</h2>
+                    <div className="mx-auto mt-16 max-w-3xl text-center">
+                        <h2 className="mb-6 font-heading text-4xl font-black text-white uppercase italic md:text-5xl">
+                            The Engineering Handshake
+                        </h2>
                         <p className="text-xl text-muted-foreground">
-                            In 1984, Tony Jenkins helped forge the sport with raw iron and grit. Today, David Jenkins refines it with molecular engineering. We don't just race trucks; we evolve them.
+                            In 1984, Tony Jenkins helped forge the sport with
+                            raw iron and grit. Today, David Jenkins refines it
+                            with molecular engineering. We don't just race
+                            trucks; we evolve them.
                         </p>
                         <div className="mt-8">
-                            <Link href="/legacy" className="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest hover:text-white transition-colors">
-                                Explore the Timeline <ArrowRight className="h-4 w-4" />
+                            <Link
+                                href="/legacy"
+                                className="inline-flex items-center gap-2 font-bold tracking-widest text-primary uppercase transition-colors hover:text-white"
+                            >
+                                Explore the Timeline{' '}
+                                <ArrowRight className="h-4 w-4" />
                             </Link>
                         </div>
                     </div>
@@ -227,59 +302,124 @@ export default function Welcome() {
             </section>
 
             {/* 3. TECH DEEP DIVE: BEYOND THE BRICK */}
-            <section className="relative py-32 bg-slate-950 overflow-hidden" ref={timelineRef}>
+            <section
+                className="relative overflow-hidden bg-slate-950 py-32"
+                ref={timelineRef}
+            >
                 {/* Background Blueprint Overlay */}
-                <div className="absolute inset-0 opacity-10 pointer-events-none">
-                    <img src="/images/dave_truck_overhead_shot_on_tracks.jpg" className="w-full h-full object-cover grayscale invert" alt="Tech" />
+                <div className="pointer-events-none absolute inset-0 opacity-10">
+                    <img
+                        src="/images/dave_truck_overhead_shot_on_tracks.jpg"
+                        className="h-full w-full object-cover grayscale invert"
+                        alt="Tech"
+                    />
                 </div>
                 <div className="absolute inset-0 bg-linear-to-b from-zinc-950 via-transparent to-zinc-950" />
 
-                <div className="container px-4 md:px-6 mx-auto relative z-10">
-                    <div className="flex flex-col lg:flex-row gap-16 items-center">
+                <div className="relative z-10 container mx-auto px-4 md:px-6">
+                    <div className="flex flex-col items-center gap-16 lg:flex-row">
                         <div className="lg:w-1/2">
-                            <span className="text-primary font-mono text-sm uppercase tracking-widest mb-4 block">Spec Sheet: Classified</span>
-                            <h2 className="text-5xl md:text-7xl font-heading font-black uppercase italic text-white mb-8 leading-[0.9]">
-                                Beyond The <br /><span className="text-transparent bg-clip-text bg-linear-to-r from-zinc-400 to-white">Brick</span>
+                            <span className="mb-4 block font-mono text-sm tracking-widest text-primary uppercase">
+                                Spec Sheet: Classified
+                            </span>
+                            <h2 className="mb-8 font-heading text-5xl leading-[0.9] font-black text-white uppercase italic md:text-7xl">
+                                Beyond The <br />
+                                <span className="bg-linear-to-r from-zinc-400 to-white bg-clip-text text-transparent">
+                                    Brick
+                                </span>
                             </h2>
-                            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                                To the untrained eye, it’s a 5.5-tonne behemoth. To us, it’s a balanced aerodynamic platform. For 2026, we’ve optimized the <strong className="text-white">MAN D26 Six-Cylinder</strong> powerplant to maximize mid-range torque, compensating for the regulation-mandated air restrictors.
+                            <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
+                                To the untrained eye, it’s a 5.5-tonne behemoth.
+                                To us, it’s a balanced aerodynamic platform. The{' '}
+                                <strong className="text-white">
+                                    MAN D26 Six-Cylinder
+                                </strong>{' '}
+                                carried a Balance of Performance restrictor into
+                                2026, the price of third in 2025, and won the
+                                title anyway.
                             </p>
-                            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                                Every sensor—from the water-cooled <strong className="text-white">Juratek brakes</strong> to the <strong className="text-white">ZF 16-Speed gearbox</strong>—is a data point in our pursuit of the top step.
+                            <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
+                                Every sensor—from the water-cooled{' '}
+                                <strong className="text-white">
+                                    Juratek brakes
+                                </strong>{' '}
+                                to the{' '}
+                                <strong className="text-white">
+                                    ZF 16-Speed gearbox
+                                </strong>
+                                —is a data point on the truck that won it.
                             </p>
 
-                            <Button className="bg-white text-black hover:bg-zinc-200 -skew-x-12 px-8 py-6 font-heading font-black uppercase italic" asChild>
-                                <Link href="/the-machine"><span className="skew-x-12">Full Technical Analysis</span></Link>
+                            <Button
+                                className="-skew-x-12 bg-white px-8 py-6 font-heading font-black text-black uppercase italic hover:bg-zinc-200"
+                                asChild
+                            >
+                                <Link href="/the-machine">
+                                    <span className="skew-x-12">
+                                        Full Technical Analysis
+                                    </span>
+                                </Link>
                             </Button>
                         </div>
 
-                        <div className="lg:w-1/2 w-full grid gap-4">
+                        <div className="grid w-full gap-4 lg:w-1/2">
                             {[
-                                { val: "1,160", unit: "BHP", label: "Engine Output", icon: Cpu },
-                                { val: "5,500", unit: "NM", label: "Torque Peak", icon: Gauge },
-                                { val: "100", unit: "MPH", label: "Electronically Limited", icon: Wind },
-                                { val: "67mm", unit: "RESTRICTOR", label: "Turbo Intake", icon: Activity },
+                                {
+                                    val: '1,160',
+                                    unit: 'BHP',
+                                    label: 'Engine Output',
+                                    icon: Cpu,
+                                },
+                                {
+                                    val: '5,500',
+                                    unit: 'NM',
+                                    label: 'Torque Peak',
+                                    icon: Gauge,
+                                },
+                                {
+                                    val: '100',
+                                    unit: 'MPH',
+                                    label: 'Electronically Limited',
+                                    icon: Wind,
+                                },
+                                {
+                                    val: '67mm',
+                                    unit: 'RESTRICTOR',
+                                    label: 'Turbo Intake',
+                                    icon: Activity,
+                                },
                             ].map((stat, i) => (
                                 <motion.div
                                     key={i}
                                     initial={{ opacity: 0, x: 50 }}
-                                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                                    transition={{ delay: i * 0.1, duration: 0.5 }}
-                                    className="group relative bg-black/50 border border-white/10 hover:border-primary/50 p-4 flex items-center justify-between overflow-hidden transition-all hover:bg-white/5"
+                                    animate={
+                                        isInView ? { opacity: 1, x: 0 } : {}
+                                    }
+                                    transition={{
+                                        delay: i * 0.1,
+                                        duration: 0.5,
+                                    }}
+                                    className="group relative flex items-center justify-between overflow-hidden border border-white/10 bg-black/50 p-4 transition-all hover:border-primary/50 hover:bg-white/5"
                                 >
-                                    <div className="absolute inset-0 bg-linear-to-r from-primary/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+                                    <div className="absolute inset-0 translate-x-[-100%] bg-linear-to-r from-primary/10 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[100%]" />
 
-                                    <div className="flex items-center gap-4 relative z-10">
-                                        <div className="bg-white/5 p-3 rounded-md">
+                                    <div className="relative z-10 flex items-center gap-4">
+                                        <div className="rounded-md bg-white/5 p-3">
                                             <stat.icon className="h-6 w-6 text-primary" />
                                         </div>
                                         <div>
-                                            <span className="block text-4xl font-heading font-black italic text-white group-hover:text-primary transition-colors">{stat.val}</span>
+                                            <span className="block font-heading text-4xl font-black text-white italic transition-colors group-hover:text-primary">
+                                                {stat.val}
+                                            </span>
                                         </div>
                                     </div>
-                                    <div className="text-right relative z-10">
-                                        <span className="block text-xl font-bold text-white/50">{stat.unit}</span>
-                                        <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{stat.label}</span>
+                                    <div className="relative z-10 text-right">
+                                        <span className="block text-xl font-bold text-white/50">
+                                            {stat.unit}
+                                        </span>
+                                        <span className="text-[10px] tracking-widest text-muted-foreground uppercase">
+                                            {stat.label}
+                                        </span>
                                     </div>
                                 </motion.div>
                             ))}
@@ -289,38 +429,147 @@ export default function Welcome() {
             </section>
 
             {/* 4. R&D HUB: INDUSTRIAL ROI */}
-            <section className="relative py-24 bg-white text-black overflow-hidden">
-                <div className="container px-4 md:px-6 mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                        <div className="lg:col-span-7 order-2 lg:order-1">
-                            <div className="relative rounded-lg overflow-hidden shadow-2xl skew-x-[-2deg] border-4 border-black">
-                                <img src="/images/team_working_on_truck.jpg" alt="R&D Lab" className="w-full h-full object-cover scale-105" />
+            <section className="relative overflow-hidden bg-white py-24 text-black">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+                        <div className="order-2 lg:order-1 lg:col-span-7">
+                            <div className="relative skew-x-[-2deg] overflow-hidden rounded-lg border-4 border-black shadow-2xl">
+                                <img
+                                    src="/images/team_working_on_truck.jpg"
+                                    alt="R&D Lab"
+                                    className="h-full w-full scale-105 object-cover"
+                                />
                                 <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
                                 <div className="absolute bottom-6 left-6 text-white">
-                                    <span className="font-heading font-bold uppercase text-xl">Test Subject: 001</span>
-                                    <p className="text-sm opacity-80">Morris Lubricants Thermal Stress Test // Pass</p>
+                                    <span className="font-heading text-xl font-bold uppercase">
+                                        Test Subject: 001
+                                    </span>
+                                    <p className="text-sm opacity-80">
+                                        Morris Lubricants Thermal Stress Test //
+                                        Pass
+                                    </p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="lg:col-span-5 order-1 lg:order-2">
-                            <span className="inline-block px-3 py-1 bg-black text-white text-xs font-bold uppercase tracking-widest mb-4 -skew-x-12">
+                        <div className="order-1 lg:order-2 lg:col-span-5">
+                            <span className="mb-4 inline-block -skew-x-12 bg-black px-3 py-1 text-xs font-bold tracking-widest text-white uppercase">
                                 <span className="skew-x-12">Jenkins Lab</span>
                             </span>
-                            <h2 className="text-5xl md:text-6xl font-heading font-black uppercase italic mb-6 leading-none">
-                                Industrial <br /><span className="text-primary">ROI</span>
+                            <h2 className="mb-6 font-heading text-5xl leading-none font-black uppercase italic md:text-6xl">
+                                Industrial <br />
+                                <span className="text-primary">ROI</span>
                             </h2>
-                            <p className="text-lg font-medium text-zinc-600 mb-6">
-                                We are a rolling R&D lab for the world’s most demanding brands. From testing <span className="text-black font-bold">Morris Lubricants' Versimax</span> oil at extreme thermal peaks to validating critical <span className="text-black font-bold">LKQ Euro Car Parts</span> components under race stresses.
+                            <p className="mb-6 text-lg font-medium text-zinc-600">
+                                We are a rolling R&D lab for the world’s most
+                                demanding brands. From testing{' '}
+                                <span className="font-bold text-black">
+                                    Morris Lubricants' Versimax
+                                </span>{' '}
+                                oil at extreme thermal peaks to validating
+                                critical{' '}
+                                <span className="font-bold text-black">
+                                    LKQ Euro Car Parts
+                                </span>{' '}
+                                components under race stresses.
                             </p>
-                            <p className="text-lg text-zinc-600 mb-8 border-l-4 border-primary pl-4">
-                                We provide the data that keeps global logistics moving.
+                            <p className="mb-8 border-l-4 border-primary pl-4 text-lg text-zinc-600">
+                                We provide the data that keeps global logistics
+                                moving.
                             </p>
 
-                            <Button className="bg-primary hover:bg-primary/90 text-white -skew-x-12 px-8 py-6 font-heading font-black uppercase italic shadow-2xl" asChild>
-                                <Link href="/partners"><span className="skew-x-12">Partner With The Dynasty</span></Link>
+                            <Button
+                                className="-skew-x-12 bg-primary px-8 py-6 font-heading font-black text-white uppercase italic shadow-2xl hover:bg-primary/90"
+                                asChild
+                            >
+                                <Link href="/partners">
+                                    <span className="skew-x-12">
+                                        Partner With The Champions
+                                    </span>
+                                </Link>
                             </Button>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="bg-zinc-950 py-20">
+                <div className="container mx-auto px-4 md:px-6">
+                    <p className="mb-3 font-heading text-sm tracking-[0.3em] text-primary uppercase">
+                        Champions&apos; partners
+                    </p>
+                    <h2 className="mb-4 max-w-3xl font-heading text-4xl font-black text-white uppercase italic md:text-5xl">
+                        The names already on the truck
+                    </h2>
+                    <p className="mb-10 max-w-2xl text-lg text-muted-foreground">
+                        {campaign.partner_pitch}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-8">
+                        {partners.map((partner) => (
+                            <img
+                                key={partner.name}
+                                src={partner.logo ?? ''}
+                                alt={partner.name}
+                                className="h-12 w-auto max-w-[140px] object-contain"
+                            />
+                        ))}
+                    </div>
+                    <Link
+                        href="/partners"
+                        className="mt-8 inline-flex items-center gap-2 font-bold tracking-widest text-primary uppercase hover:text-white"
+                    >
+                        Partner with the champions{' '}
+                        <ArrowRight className="h-4 w-4" />
+                    </Link>
+                </div>
+            </section>
+
+            <section className="border-t border-white/10 bg-black py-16">
+                <div className="container mx-auto flex flex-col gap-6 px-4 md:flex-row md:items-end md:justify-between md:px-6">
+                    <div>
+                        <p className="font-heading text-sm tracking-[0.3em] text-primary uppercase">
+                            {campaign.shop_label}
+                        </p>
+                        <p className="mt-3 max-w-xl text-lg text-muted-foreground">
+                            {campaign.shop_body}
+                        </p>
+                    </div>
+                    <a
+                        href={shopUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-heading font-black text-white uppercase italic hover:text-primary"
+                    >
+                        Visit the team shop <ArrowRight className="h-4 w-4" />
+                    </a>
+                </div>
+            </section>
+
+            <section className="bg-zinc-950 py-24">
+                <div className="container mx-auto px-4 md:px-6">
+                    <p className="mb-3 font-heading text-sm tracking-[0.3em] text-primary uppercase">
+                        {campaign.close_eyebrow}
+                    </p>
+                    <h2 className="mb-6 font-heading text-5xl font-black text-white uppercase italic md:text-7xl">
+                        {campaign.close_headline}
+                    </h2>
+                    <p className="mb-8 max-w-2xl text-lg text-muted-foreground">
+                        {campaign.close_body}
+                    </p>
+                    <div className="flex flex-col gap-4 sm:flex-row">
+                        <Link
+                            href="/legacy"
+                            className="inline-flex items-center gap-2 font-bold tracking-widest text-primary uppercase hover:text-white"
+                        >
+                            The 2026 chapter <ArrowRight className="h-4 w-4" />
+                        </Link>
+                        <Link
+                            href="/the-machine"
+                            className="inline-flex items-center gap-2 font-bold tracking-widest text-primary uppercase hover:text-white"
+                        >
+                            The truck that won it{' '}
+                            <ArrowRight className="h-4 w-4" />
+                        </Link>
                     </div>
                 </div>
             </section>

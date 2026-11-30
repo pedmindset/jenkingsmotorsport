@@ -1,5 +1,5 @@
-import AuthLayout from '@/layouts/auth-layout';
 import { Head } from '@inertiajs/react';
+import AuthLayout from '@/layouts/auth-layout';
 
 export default function Register() {
     return (
@@ -8,7 +8,7 @@ export default function Register() {
             description="New account registration is currently restricted."
         >
             <Head title="Register" />
-            <div className="text-center py-10">
+            <div className="py-10 text-center">
                 <p className="text-muted-foreground">
                     Please contact the administrator if you need access.
                 </p>

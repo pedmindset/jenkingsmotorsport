@@ -31,6 +31,7 @@ class MotorsportContentSeeder extends Seeder
         $this->seedVehicle();
         $this->seedSiteSettings();
         $this->seedContentBlocks();
+        $this->call(ChampionsCampaignContentSeeder::class);
     }
 
     private function seedDrivers(): void
@@ -232,7 +233,7 @@ class MotorsportContentSeeder extends Seeder
         }
 
         $tiers = [
-            ['slug' => 'title-legacy-partner', 'name' => 'Title Legacy Partner', 'impact' => 'Global Brand Alignment', 'benefits' => ['Primary real estate on Blue/Black/Red livery', 'Featured in "Road to Le Mans" docu-series', '20 VIP hospitality passes for "Convoy in the Park"', 'Title naming rights'], 'cta_label' => 'Inquire', 'cta_link' => '/contact?tier=title', 'is_highlighted' => true, 'sort_order' => 1],
+            ['slug' => 'title-legacy-partner', 'name' => 'Title Legacy Partner', 'impact' => 'Champions’ season alignment', 'benefits' => ['Primary real estate on the Blue/Black/Red livery', 'Title naming rights through the 2027 season', '20 VIP hospitality passes for Convoy in the Park'], 'cta_label' => 'Inquire', 'cta_link' => '/contact?tier=title', 'is_highlighted' => true, 'sort_order' => 1],
             ['slug' => 'technical-innovation-partner', 'name' => 'Technical Innovation Partner', 'impact' => 'R&D & Product Authority', 'benefits' => ['Collaborative case studies & "Tested by Jenkins" branding', 'Product display space in mobile workshop', 'Direct access to haulage network', 'Social media technical breakdowns'], 'cta_label' => 'Inquire', 'cta_link' => '/contact?tier=technical', 'is_highlighted' => false, 'sort_order' => 2],
             ['slug' => 'associate-partner', 'name' => 'Associate Partner', 'impact' => 'Strategic Placement', 'benefits' => ['Logo integration on rear aero-fins & driver suit', '5 VIP passes per season', 'Invitation to annual "Season Review" gala', 'Digital race report mentions'], 'cta_label' => 'Inquire', 'cta_link' => '/contact?tier=primary', 'is_highlighted' => false, 'sort_order' => 3],
         ];
@@ -540,7 +541,7 @@ class MotorsportContentSeeder extends Seeder
                                 'Erect Jenkins "Village" compound',
                                 'Set up engine tear-down environment',
                                 'Calibrate water-spray cooling system',
-                                'Coordinate with Giti Tire technicians',
+                                'Overnight repair between sessions',
                                 'Prepare B2B hospitality suite',
                             ],
                             'description' => 'At Circuit Bugatti, the Jenkins footprint rises — a high-tech compound designed to host international partners and provide race-ready infrastructure.',
@@ -572,7 +573,7 @@ class MotorsportContentSeeder extends Seeder
                     'items' => [
                         ['icon' => 'Droplets', 'title' => 'Max-Flow Radiator', 'description' => 'Increased water-spray capacity for Juratek discs to combat extreme thermal energy in Bugatti\'s heavy braking zones.', 'color' => 'text-blue-400'],
                         ['icon' => 'Thermometer', 'title' => 'Heat Management', 'description' => 'September heat requires aggressive cooling strategies. Ambient temperature is the difference between podium and DNF.', 'color' => 'text-orange-400'],
-                        ['icon' => 'Settings', 'title' => 'Tire Pressure Calibration', 'description' => 'Giti Tire technicians work alongside David to adjust pressures for higher track temperatures — preventing "cooked" rubber.', 'color' => 'text-primary'],
+                        ['icon' => 'Settings', 'title' => 'Tire pressures', 'description' => 'Pressures set for Bugatti’s higher track temperatures, so the rubber lasts the stint.', 'color' => 'text-primary'],
                     ],
                 ],
             ],

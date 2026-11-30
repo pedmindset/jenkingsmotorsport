@@ -2,58 +2,90 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Partner;
 use App\Models\RaceEvent;
 use App\Models\Season;
 use App\Models\SiteSetting;
+use App\Support\Motorsport\HomeCampaign;
 use App\Support\Motorsport\InertiaRaceTransformer;
-use Illuminate\Support\Carbon;
+use App\Support\PublicMediaUrl;
 use Inertia\Inertia;
 use Inertia\Response;
 use Laravel\Fortify\Features;
 
+/**
+ * Public homepage: champions campaign, next-round countdown, and partner row.
+ */
 class HomeController extends Controller
 {
+    /**
+     * Render the champions homepage from site settings and the active season.
+     */
     public function __invoke(): Response
     {
         $settings = SiteSetting::allAsKeyedArray();
+        $campaign = HomeCampaign::payload($settings);
 
-        $season = Season::resolveForPublicRedirect();
-        $season->load(['raceEvents' => fn ($q) => $q->orderBy('sort_order')]);
+        $season = Season::query()->where('is_active', true)->orderByDesc('year')->first()
+            ?? Season::query()->orderByDesc('year')->first();
 
-        /** @var list<array<string, mixed>> $races */
-        $races = $season ? InertiaRaceTransformer::collection($season->raceEvents) : [];
+        $season?->load(['raceEvents' => fn ($q) => $q->orderBy('sort_order')]);
 
         $nextRacePayload = null;
-        $now = Carbon::now();
-        if ($season) {
+        $ticketLinks = [];
+        if ($season !== null) {
             /** @var RaceEvent|null $next */
-            $next = $season->raceEvents->first(fn (RaceEvent $e) => $e->starts_at->isFuture());
-            if ($next === null && $season->raceEvents->isNotEmpty()) {
-                $next = $season->raceEvents->first();
-            }
+            $next = $season->raceEvents->first(fn (RaceEvent $event): bool => $event->starts_at->isFuture());
             if ($next !== null) {
                 $nextRacePayload = InertiaRaceTransformer::toSeasonRaceArray($next);
             }
+
+            foreach ($season->raceEvents as $event) {
+                $link = $event->feature_link;
+                if (! is_string($link) || ! str_starts_with($link, 'http')) {
+                    continue;
+                }
+                $ticketLinks[] = [
+                    'label' => $event->title.' · '.$event->date_display,
+                    'href' => $link,
+                ];
+            }
         }
 
-        $heroVideoUrl = $settings['home.hero_video_embed_url'] ?? 'https://www.youtube.com/embed/-jiZDvSDv8Y?autoplay=1&mute=1&loop=1&playlist=-jiZDvSDv8Y&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3';
+        $partners = Partner::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn (Partner $partner): array => [
+                'name' => $partner->name,
+                'logo' => filled($partner->logo_path)
+                    ? PublicMediaUrl::browserPath((string) $partner->logo_path)
+                    : null,
+            ])
+            ->filter(fn (array $partner): bool => filled($partner['logo']))
+            ->values()
+            ->all();
 
-        $countdownFallback = $settings['home.countdown_fallback_iso'] ?? '2027-04-01T09:00:00';
+        $shop = config('motorsport.shop_url');
+        $shopUrl = is_string($shop) && $shop !== '' ? $shop : 'https://shop.jenkinstrucksports.com';
 
         return Inertia::render('Welcome', [
             'canRegister' => Features::enabled(Features::registration()),
-            'homeRaces' => $races,
             'nextRace' => $nextRacePayload,
-            'heroVideoUrl' => $heroVideoUrl,
-            'countdownFallbackIso' => $countdownFallback,
+            'ticketLinks' => $ticketLinks,
+            'partners' => $partners,
+            'shopUrl' => $shopUrl,
+            'heroVideoUrl' => $settings['home.hero_video_embed_url'] ?? null,
+            'countdownFallbackIso' => $settings['home.countdown_fallback_iso'] ?? '2027-04-03T00:00:00+00:00',
             'headlineStats' => $settings['home.headline_stats'] ?? [
                 ['value' => '1,160', 'unit' => 'BHP', 'label' => 'Engine Output'],
                 ['value' => '5,500', 'unit' => 'Nm', 'label' => 'Torque Peak'],
             ],
+            'campaign' => $campaign,
             'meta' => [
-                'title' => 'Jenkins Motorsports | The Architecture of Power',
-                'description' => '1,160 BHP. 5,500 Nm Torque. 40 Years of DNA. Hunt the 2026 Title with Jenkins Motorsports.',
-                'image' => '/images/dave_truck_on_racing_tracks_as_first_2.jpg',
+                'title' => $campaign['meta_title'],
+                'description' => $campaign['meta_description'],
+                'image' => $campaign['image'],
             ],
         ]);
     }

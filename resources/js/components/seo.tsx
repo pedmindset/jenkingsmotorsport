@@ -1,4 +1,5 @@
 import { Head, usePage } from '@inertiajs/react';
+import type { SharedData } from '@/types';
 
 interface SEOProps {
     title?: string;
@@ -10,17 +11,17 @@ interface SEOProps {
 
 export default function SEO({
     title,
-    description = "Jenkins Motorsports - The gold standard of British Truck Racing. 1,200 BHP titans, championship history, and the next generation of motorsport legacy.",
-    image = "/images/Jenkins_logo_with_text_color_white.png",
+    description = 'Jenkins Motorsports. 2026 British Truck Racing Champions. 1,160 BHP tested output.',
+    image = '/images/Jenkins_logo_with_text_color_white.png',
     url,
-    type = "website",
-    schema
+    type = 'website',
+    schema,
 }: SEOProps & { schema?: string | object }) {
-    const { props, url: pageUrl } = usePage<any>();
+    const { props, url: pageUrl } = usePage<SharedData>();
     const { appUrl } = props;
     const effectiveUrl = url || `${appUrl}${pageUrl}`;
 
-    const siteName = "Jenkins Motorsports";
+    const siteName = 'Jenkins Motorsports';
     const fullTitle = title ? `${title} | ${siteName}` : siteName;
 
     return (
@@ -47,7 +48,9 @@ export default function SEO({
             {/* JSON-LD Schema */}
             {schema && (
                 <script type="application/ld+json">
-                    {typeof schema === 'string' ? schema : JSON.stringify(schema)}
+                    {typeof schema === 'string'
+                        ? schema
+                        : JSON.stringify(schema)}
                 </script>
             )}
         </Head>

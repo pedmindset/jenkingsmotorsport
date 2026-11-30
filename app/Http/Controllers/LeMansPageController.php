@@ -20,8 +20,8 @@ class LeMansPageController extends Controller
         return Inertia::render('LeMans', [
             'content' => $sections,
             'meta' => [
-                'title' => 'Le Mans International | 24 Heures Camions',
-                'description' => 'Jenkins Motorsports takes on the world at the iconic Circuit Bugatti, Le Mans. Experience the journey from Stone to France for the 24 Heures Camions.',
+                'title' => 'Le Mans | 2026 report, 2027 return',
+                'description' => 'The 2026 Le Mans round paid championship points: a brace of podiums, an overnight repair, and Team of the Weekend. The series returns on 18–19 September 2027.',
                 'image' => '/images/multiple_trucks_on_racing_tracks_2.jpg',
             ],
         ]);

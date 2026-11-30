@@ -83,6 +83,42 @@ export type SeasonPageSeason = {
     previousSeasonBanner?: SeasonBanner | null;
     resultBanner?: SeasonBanner | null;
     hero?: SeasonHeroCopy | null;
+    showChampionRecap?: boolean;
+    countdownNote?: string | null;
+};
+
+export type HomeCampaignFact = {
+    value: string;
+    label: string;
+};
+
+export type HomeCampaignCopy = {
+    eyebrow: string;
+    headline: string;
+    subheadline: string;
+    primary_cta_label: string;
+    primary_cta_href: string;
+    secondary_cta_label: string;
+    secondary_cta_href: string;
+    meta_title: string;
+    meta_description: string;
+    image: string;
+    image_credit: string;
+    countdown_label: string;
+    countdown_note: string;
+    ticket_note: string;
+    partner_pitch: string;
+    close_eyebrow: string;
+    close_headline: string;
+    close_body: string;
+    shop_label: string;
+    shop_body: string;
+    facts: HomeCampaignFact[];
+};
+
+export type TicketLink = {
+    label: string;
+    href: string;
 };
 
 export type SeasonRaceRow = {
@@ -261,13 +297,31 @@ export type LeMansJourneyLocation = {
     description: string;
 };
 
-export type LeMansLocationRuntime = LeMansJourneyLocation & { iconComponent: LucideIcon };
+export type LeMansLocationRuntime = LeMansJourneyLocation & {
+    iconComponent: LucideIcon;
+};
+
+export type LeMansReport = {
+    eyebrow?: string;
+    headline?: string;
+    accent?: string;
+    intro?: string;
+    dates?: string;
+    next?: string;
+    stakes?: string;
+};
 
 export type LeMansContent = {
+    report?: LeMansReport;
     journey_locations?: { locations: LeMansJourneyLocation[] };
     circuit_features?: { items: Array<{ name: string; description: string }> };
     technical_focus?: {
-        items: Array<{ icon: string; title: string; description: string; color: string }>;
+        items: Array<{
+            icon: string;
+            title: string;
+            description: string;
+            color: string;
+        }>;
     };
     event_schema?: Record<string, unknown>;
 };

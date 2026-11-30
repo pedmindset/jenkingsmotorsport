@@ -21,7 +21,7 @@ class LegacyPageController extends Controller
             'content' => $sections,
             'meta' => [
                 'title' => 'Legacy | The Dynasty',
-                'description' => 'Forty Years. Two Generations. The story of Jenkins Motorsports is the story of British Truck Racing itself. Explore the timeline from 1984 to 2026.',
+                'description' => 'Two Division 1 titles, 2011 and 2026. The Jenkins Motorsports story from the 1984 grid to the #1 plate.',
                 'image' => '/images/tony_jenkins_championship_truck.jpg',
             ],
         ]);

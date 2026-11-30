@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContentBlock;
 use App\Models\Partner;
 use App\Models\PartnershipTier;
 use App\Support\PublicMediaUrl;
@@ -48,12 +49,18 @@ class PartnershipPageController extends Controller
             ->values()
             ->all();
 
+        $pitch = ContentBlock::query()
+            ->where('page_slug', 'partners')
+            ->where('block_key', 'pitch')
+            ->value('payload');
+
         return Inertia::render('Partnerships', [
             'technicalPartners' => $partners,
             'tiers' => $tiers,
+            'pitch' => is_array($pitch) ? $pitch : null,
             'meta' => [
-                'title' => 'Partnerships | Technical Alliances',
-                'description' => 'Technical Alliances & ROI. Partner with Jenkins Motorsports to test your products in the most extreme conditions. Join Morris Lubricants, LKQ, Equipment Hub, and more.',
+                'title' => 'Partnerships | Champions’ partners',
+                'description' => 'Partner with the 2026 British Truck Racing Champions. The 2027 season opens at Brands Hatch on 3–4 April.',
                 'image' => '/images/team_working_on_truck.jpg',
             ],
         ]);

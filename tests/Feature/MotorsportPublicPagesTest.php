@@ -58,12 +58,12 @@ it('gallery payload includes curator metadata for each image', function () {
 
     $this->get('/gallery')->assertInertia(fn (Assert $page) => $page
         ->component('Gallery')
-        ->has('galleryImages', 16)
-        ->where('galleryImages.0.slug', 'gallery-brands-victory')
-        ->where('galleryImages.0.title', 'David Jenkins taking the chequered flag')
-        ->where('galleryImages.0.category', 'track')
-        ->has('galleryImages.0.tags', 4)
-        ->where('galleryImages.0.tags.0.slug', 'btrc')
+        ->has('galleryImages', 19)
+        ->where('galleryImages.0.slug', 'gallery-2026-champion-trophy')
+        ->where('galleryImages.0.title', 'David Jenkins celebrates the 2026 title on the cab at Brands Hatch')
+        ->where('galleryImages.0.category', 'legacy')
+        ->has('galleryImages.0.tags', 2)
+        ->where('galleryImages.0.tags.0.slug', 'brands-hatch')
         ->where('galleryImages.0.season.slug', '2026-btrc')
         ->where('galleryImages.0.season.year', 2026)
         ->where('galleryImages.0.season.title', '2026 British Truck Racing Championship'));
@@ -72,7 +72,7 @@ it('gallery payload includes curator metadata for each image', function () {
 it('redirects /season to the active season slug', function () {
     $this->seed(MotorsportContentSeeder::class);
 
-    $this->get('/season')->assertRedirect(route('season.show', ['season' => '2026-btrc']));
+    $this->get('/season')->assertRedirect(route('season.show', ['season' => '2027-btrc']));
 });
 
 it('exposes scheduled races in the season payload', function () {
@@ -113,7 +113,7 @@ it('exposes driver profile image urls and points in seeded standings payloads', 
     $this->get('/championship')->assertInertia(fn (Assert $page) => $page
         ->component('Championship')
         ->where('standingSeasons.0.year', '2026')
-        ->where('standingSeasons.0.isActive', true)
+        ->where('standingSeasons.0.isActive', false)
         ->where('standingSeasons.0.divisionLabel', 'Final')
         ->where('standingSeasons.0.standings.0.name', 'David Jenkins')
         ->where('standingSeasons.0.standings.0.points', 506.5)
