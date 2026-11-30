@@ -95,9 +95,10 @@ export default function Welcome() {
                     <img
                         src={campaign.image}
                         alt={campaign.headline}
-                        className="h-full w-full object-cover opacity-50"
+                        className="h-full w-full object-cover object-center md:object-[62%_center]"
                     />
-                    <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/55 to-black" />
+                    <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.46)_28%,rgba(0,0,0,0.12)_52%,rgba(0,0,0,0)_72%)]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.42)_0%,rgba(0,0,0,0.08)_22%,rgba(0,0,0,0)_46%,rgba(0,0,0,0.28)_100%)]" />
                 </div>
 
                 <div className="relative z-20 container mx-auto flex min-h-[100dvh] flex-col justify-center px-4 pt-32 pb-16 md:px-6">
@@ -105,7 +106,7 @@ export default function Welcome() {
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="mb-4 font-heading text-sm tracking-[0.35em] text-primary uppercase"
+                            className="mb-4 font-heading text-sm font-semibold tracking-[0.35em] text-sky-200 uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
                         >
                             {campaign.eyebrow}
                         </motion.p>
@@ -113,7 +114,7 @@ export default function Welcome() {
                             initial={{ opacity: 0, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.7 }}
-                            className="mb-6 font-heading text-5xl leading-[0.9] font-black tracking-tighter text-white uppercase italic md:text-7xl lg:text-8xl"
+                            className="mb-6 font-heading text-5xl leading-[0.9] font-black tracking-tighter text-white uppercase italic drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] md:text-7xl lg:text-8xl"
                         >
                             {campaign.headline}
                         </motion.h1>
@@ -121,7 +122,7 @@ export default function Welcome() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.3 }}
-                            className="max-w-2xl border-l-4 border-primary pl-6 text-lg font-medium text-white/85 md:text-xl"
+                            className="max-w-2xl border-l-4 border-sky-300 pl-6 text-lg font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)] md:text-xl"
                         >
                             {campaign.subheadline}
                         </motion.p>
@@ -154,8 +155,8 @@ export default function Welcome() {
                         </p>
                     </div>
 
-                    <div className="mt-12 max-w-4xl border border-white/10 bg-black/70 p-5 backdrop-blur-md md:p-6">
-                        <p className="font-heading text-xs tracking-[0.3em] text-primary uppercase">
+                    <div className="mt-12 max-w-4xl border border-white/15 bg-black/80 p-5 backdrop-blur-md md:p-6">
+                        <p className="font-heading text-xs font-semibold tracking-[0.3em] text-sky-200 uppercase">
                             {campaign.countdown_label}
                         </p>
                         <p className="mt-2 font-heading text-4xl font-black text-white italic md:text-5xl">
