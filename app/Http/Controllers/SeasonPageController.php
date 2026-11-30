@@ -55,6 +55,9 @@ class SeasonPageController extends Controller
         $resultBanner = is_array($seasonMeta['result_banner'] ?? null) ? $seasonMeta['result_banner'] : null;
         /** @var array<string, mixed>|null $hero */
         $hero = is_array($seasonMeta['hero'] ?? null) ? $seasonMeta['hero'] : null;
+        $showChampionRecap = array_key_exists('show_champion_recap', $seasonMeta)
+            ? (bool) $seasonMeta['show_champion_recap']
+            : $season->year === 2026;
 
         return Inertia::render('Season2026', [
             'season' => [
@@ -65,6 +68,8 @@ class SeasonPageController extends Controller
                 'previousSeasonBanner' => $season->previous_season_banner,
                 'resultBanner' => $resultBanner,
                 'hero' => $hero,
+                'showChampionRecap' => $showChampionRecap,
+                'countdownNote' => is_string($seasonMeta['countdown_note'] ?? null) ? $seasonMeta['countdown_note'] : null,
             ],
             'races' => $races,
             'standingTable' => [

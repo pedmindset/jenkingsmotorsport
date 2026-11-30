@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContentBlock;
 use App\Models\Vehicle;
 use App\Support\PublicMediaUrl;
 use Inertia\Inertia;
@@ -24,7 +25,13 @@ class MachinePageController extends Controller
             ])->values()->all()
             : [];
 
+        $bop = ContentBlock::query()
+            ->where('page_slug', 'machine')
+            ->where('block_key', 'bop')
+            ->value('payload');
+
         return Inertia::render('TheMachine', [
+            'bop' => is_array($bop) ? $bop : null,
             'vehicle' => $vehicle ? [
                 'name' => $vehicle->name,
                 'racingNumber' => $vehicle->racing_number,

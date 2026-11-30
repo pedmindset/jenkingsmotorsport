@@ -46,7 +46,7 @@ class HandleInertiaRequests extends Middleware
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'meta' => [
                 'title' => 'Jenkins Motorsports',
-                'description' => 'The gold standard of British Truck Racing. 1,200 BHP titans, championship history, and the next generation of motorsport legacy.',
+                'description' => 'Jenkins Motorsports. 2026 British Truck Racing Champions. 1,160 BHP tested output.',
                 'image' => '/images/Jenkins_logo_with_text_color_white.png',
                 'url' => $request->url(),
                 'type' => 'website',

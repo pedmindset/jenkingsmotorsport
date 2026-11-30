@@ -3,13 +3,17 @@
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ChampionshipPageController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DriverPageController;
 use App\Http\Controllers\GalleryPageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegacyPageController;
 use App\Http\Controllers\LeMansPageController;
 use App\Http\Controllers\MachinePageController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PartnershipPageController;
+use App\Http\Controllers\PressKitPageController;
 use App\Http\Controllers\SeasonPageController;
+use App\Http\Controllers\SitemapController;
 use App\Models\Season;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -37,7 +41,7 @@ Route::get('/championship', ChampionshipPageController::class)->name('championsh
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'storeContact'])->name('contact.store');
 Route::post('/sponsorship', [ContactController::class, 'storeSponsorship'])->name('sponsorship.store');
-Route::post('/newsletter/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 
 Route::get('/privacy-policy', function () {
     return Inertia::render('PrivacyPolicy');
@@ -52,6 +56,12 @@ Route::get('/cookie-policy', function () {
 })->name('cookie-policy');
 
 Route::get('/gallery', GalleryPageController::class)->name('gallery');
+
+Route::get('/press', PressKitPageController::class)->name('press');
+
+Route::get('/drivers/{driver:slug}', DriverPageController::class)->name('drivers.show');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/category/{category:slug}', [BlogController::class, 'showByCategory'])->name('blog.category');
