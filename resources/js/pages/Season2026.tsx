@@ -1,14 +1,14 @@
-import LandingLayout from '@/layouts/LandingLayout';
-import { StandingsTableBlock } from '@/components/motorsport/StandingsTableBlock';
+import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
-    Calendar, MapPin, Flag, Clock, Target, Users,
+    Calendar, MapPin, Flag, Target, Users,
     ChevronRight, ChevronDown, Timer, Globe, Flame, Award
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useState, useEffect, useMemo } from 'react';
-import type { PageProps } from '@inertiajs/core';
+import { StandingsTableBlock } from '@/components/motorsport/StandingsTableBlock';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
 import { motorsportLucideIcon } from '@/lib/motorsport-icons';
 import { cn } from '@/lib/utils';
 import type { RoundResultsRoundPayload, SeasonPageSeason, SeasonRaceRow, SeasonStandingTablePayload } from '@/types/motorsport';
@@ -56,18 +56,27 @@ export default function Season2026() {
     }, [season.objectives]);
 
     const banner = season.previousSeasonBanner;
+    const resultBanner = season.resultBanner;
+    const hero = season.hero;
+    const seasonComplete = standingTable.standingStatus === 'final';
     const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
     const [nextRace, setNextRace] = useState<Race | null>(null);
+    const showResultBanner = Boolean(resultBanner && seasonComplete);
+    const displayNextRace = showResultBanner ? null : nextRace;
 
     useEffect(() => {
-        const findNextRace = () => {
+        if (seasonComplete) {
+            return;
+        }
+
+        const findNextRace = (): Race | null => {
             const now = new Date();
             for (const race of races) {
                 if (race.dateObj > now) {
                     return race;
                 }
             }
-            return races[0]; // Default to first race if all passed
+            return null;
         };
 
         const updateCountdown = () => {
@@ -88,10 +97,13 @@ export default function Season2026() {
             }
         };
 
-        updateCountdown();
         const interval = setInterval(updateCountdown, 1000);
-        return () => clearInterval(interval);
-    }, [races]);
+        const immediate = setTimeout(updateCountdown, 0);
+        return () => {
+            clearInterval(interval);
+            clearTimeout(immediate);
+        };
+    }, [races, seasonComplete]);
 
     const seasonSchema = {
         "@context": "https://schema.org",
@@ -140,18 +152,57 @@ export default function Season2026() {
                             </div>
 
                             <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-black uppercase italic text-white mb-4 leading-tight">
-                                7 Rounds. 34 Races.<br />
-                                <span className="text-primary">No Margin for Error.</span>
+                                {hero?.headline_primary ?? '7 Rounds. 34 Races.'}<br />
+                                <span className="text-primary">{hero?.headline_accent ?? 'No Margin for Error.'}</span>
                             </h1>
 
                             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-                                Following a podium-clinching <span className="text-white font-semibold">3rd place finish in 2025</span>,
-                                Jenkins Motorsports enters {season.year} to battle the fastest grid in BTRC history.
+                                {hero?.intro ?? (
+                                    <>
+                                        Following a podium-clinching <span className="text-white font-semibold">3rd place finish in 2025</span>,
+                                        Jenkins Motorsports enters {season.year} to battle the fastest grid in BTRC history.
+                                    </>
+                                )}
                             </p>
                         </motion.div>
 
-                        {/* Countdown Timer */}
-                        {nextRace && (
+                        {/* Season result or next-race countdown */}
+                        {showResultBanner && resultBanner ? (
+                            <motion.div
+                                initial={{ y: 30, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
+                                transition={{ delay: 0.3, duration: 0.6 }}
+                                className="max-w-4xl mx-auto"
+                            >
+                                <div className="bg-gradient-to-r from-primary/20 via-secondary/30 to-secondary/50 border border-primary/40 p-6 md:p-8">
+                                    <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                                        <div className="text-center md:text-left">
+                                            <div className="flex items-center gap-2 text-primary mb-2 justify-center md:justify-start">
+                                                <Award className="h-5 w-5" />
+                                                <span className="font-heading text-sm uppercase tracking-widest">{resultBanner.eyebrow}</span>
+                                            </div>
+                                            <h3 className="font-heading text-2xl md:text-3xl font-bold uppercase italic text-white">
+                                                {resultBanner.title}
+                                            </h3>
+                                            <p className="text-muted-foreground mt-2 max-w-2xl">
+                                                {resultBanner.body}
+                                            </p>
+                                            {resultBanner.next_up && (
+                                                <p className="text-sm text-white/70 mt-3">{resultBanner.next_up}</p>
+                                            )}
+                                        </div>
+                                        {resultBanner.link && (
+                                            <Button className="bg-primary text-black font-heading font-bold uppercase px-6 py-6 hover:bg-white" asChild>
+                                                <Link href={resultBanner.link}>
+                                                    {resultBanner.link_label ?? 'Read the story'}
+                                                    <ChevronRight className="h-5 w-5 ml-2" />
+                                                </Link>
+                                            </Button>
+                                        )}
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ) : displayNextRace && (
                             <motion.div
                                 initial={{ y: 30, opacity: 0 }}
                                 animate={{ y: 0, opacity: 1 }}
@@ -166,11 +217,11 @@ export default function Season2026() {
                                                 <span className="font-heading text-sm uppercase tracking-widest">Next Race</span>
                                             </div>
                                             <h3 className="font-heading text-2xl md:text-3xl font-bold uppercase italic text-white">
-                                                {nextRace.title}
+                                                {displayNextRace.title}
                                             </h3>
                                             <p className="text-muted-foreground flex items-center gap-2 justify-center md:justify-start mt-1">
                                                 <MapPin className="h-4 w-4" />
-                                                {nextRace.venue}
+                                                {displayNextRace.venue}
                                             </p>
                                         </div>
 
@@ -471,16 +522,16 @@ export default function Season2026() {
                                     className="bg-gradient-to-b from-secondary/30 to-transparent border border-white/10 p-8 relative overflow-hidden group hover:border-primary/50 transition-colors"
                                 >
                                     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                                    <span className="text-primary font-heading text-sm uppercase tracking-widest">Round 01</span>
+                                    <span className="text-primary font-heading text-sm uppercase tracking-widest">Opener & Finale</span>
                                     <h3 className="font-heading text-2xl font-bold uppercase italic text-white mt-2 mb-4">
                                         Brands Hatch
                                     </h3>
                                     <p className="text-sm text-muted-foreground mb-4">
-                                        The Easter Awakening. After finishing 2025 as the 3rd best driver in the country, David starts here with the momentum of a consistent podium finisher.
+                                        The season began at Brands Hatch Indy in April and ended there on 1 November. The #69 left Kent as British Champion, with two races to spare.
                                     </p>
                                     <div className="flex items-center gap-2 text-xs text-white/50">
                                         <Flame className="h-4 w-4 text-primary" />
-                                        <span>No pre-season testing — pure experience</span>
+                                        <span>Title sealed at Trucks and Fireworks</span>
                                     </div>
                                 </motion.div>
 
@@ -520,12 +571,12 @@ export default function Season2026() {
                                         Le Mans, France
                                     </h3>
                                     <p className="text-sm text-muted-foreground mb-4">
-                                        Circuit Bugatti. An international round adding logistical complexity — proving the Jenkins pedigree translates across borders in front of a massive European crowd.
+                                        A points-paying championship round, not an exhibition. Four races at the Circuit Bugatti, a brace of podiums for Jenkins, and the Team of the Weekend award after an overnight repair. The #69 left France leading the title fight.
                                     </p>
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2 text-xs text-white/50">
                                             <Globe className="h-4 w-4 text-destructive" />
-                                            <span>French tarmac, European glory</span>
+                                            <span>Points-paying French round</span>
                                         </div>
                                         <Link href="/le-mans" className="text-destructive text-xs uppercase tracking-widest hover:text-white transition-colors flex items-center gap-1">
                                             Explore <ChevronRight className="h-3 w-3" />
@@ -552,7 +603,8 @@ export default function Season2026() {
                                         Balance of <span className="text-amber-500">Performance</span>
                                     </h2>
                                     <p className="text-muted-foreground text-lg mb-6">
-                                        In {season.year}, the stakes are heightened by BoP regulations. Because David finished 3rd in the 2025 standings with <span className="text-white font-semibold">413 points</span>, he enters the new season as a marked man.
+                                        In {season.year}, BoP air restrictors were the price of finishing 3rd in 2025 with <span className="text-white font-semibold">413 points</span>.
+                                        The restrictor was the price of 2025&apos;s podium. The #69 won the 2026 title anyway.
                                     </p>
                                     <div className="space-y-4">
                                         <div className="bg-secondary/30 border-l-4 border-amber-500 p-4">

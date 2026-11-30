@@ -11,7 +11,6 @@ use App\Models\PartnershipTier;
 use App\Models\RaceEvent;
 use App\Models\RaceResult;
 use App\Models\Season;
-use App\Models\SeasonContender;
 use App\Models\SiteSetting;
 use App\Models\Standing;
 use App\Models\Tag;
@@ -97,16 +96,8 @@ class MotorsportContentSeeder extends Seeder
                 'title' => '2026 British Truck Racing Championship',
                 'summary' => '7 Rounds. 34 Races. The pursuit of the #1 plate.',
                 'is_active' => true,
-                'objectives' => [
-                    ['title' => 'Championship Reclamation', 'description' => 'Converting 2025\'s consistent podiums into 2026 race wins.', 'icon' => 'Trophy'],
-                    ['title' => 'Technical Supremacy', 'description' => 'Utilizing the one-month gap between races for deep-data engine and transmission tear-downs.', 'icon' => 'Zap'],
-                    ['title' => 'Partner ROI', 'description' => 'Delivering premium visibility for Morris Lubricants, LKQ, and Equipment Hub across UK and international rounds.', 'icon' => 'Users'],
-                ],
-                'previous_season_banner' => [
-                    'eyebrow' => '2025 Season Result',
-                    'title' => '3rd Place Overall — 413 Points',
-                    'body' => 'A hard-fought campaign with consistent podium finishes. Now, the singular objective: reclaiming the Division 1 Title.',
-                ],
+                'objectives' => [],
+                'previous_season_banner' => null,
                 'meta' => [],
             ],
         );
@@ -128,7 +119,7 @@ class MotorsportContentSeeder extends Seeder
             ['event_code' => '04', 'title' => 'Summer Heat', 'date_display' => 'July 11–12', 'starts_at' => '2026-07-11 09:00:00', 'ends_at' => '2026-07-12 18:00:00', 'venue' => 'Snetterton 300', 'country' => 'UK', 'rounds' => '16 – 20', 'description' => 'A test of pure horsepower on the legendary Bentley Straight. Peak summer temperatures push cooling systems to their limits.', 'highlight' => null, 'is_international' => false, 'feature_link' => null, 'sort_order' => 4],
             ['event_code' => '05', 'title' => 'Flagship Weekend', 'date_display' => 'August 8–9', 'starts_at' => '2026-08-08 09:00:00', 'ends_at' => '2026-08-09 18:00:00', 'venue' => 'Donington Park', 'country' => 'UK', 'rounds' => '21 – 25', 'description' => 'Convoy in the Park. 100,000+ spectators. The crown jewel of British trucking — maximum pressure, maximum visibility.', 'highlight' => 'Convoy in the Park', 'is_international' => false, 'feature_link' => null, 'sort_order' => 5],
             ['event_code' => '06', 'title' => 'The International', 'date_display' => 'Sept 26–27', 'starts_at' => '2026-09-26 09:00:00', 'ends_at' => '2026-09-27 18:00:00', 'venue' => 'Le Mans, France', 'country' => 'France', 'rounds' => '26 – 29', 'description' => 'The championship heads to the iconic Circuit Bugatti. Racing in front of a massive European crowd, proving the Jenkins pedigree translates across borders.', 'highlight' => 'Road to France', 'is_international' => true, 'feature_link' => '/le-mans', 'sort_order' => 6],
-            ['event_code' => '07', 'title' => 'The Grand Finale', 'date_display' => 'Oct 31 – Nov 1', 'starts_at' => '2026-10-31 09:00:00', 'ends_at' => '2026-11-01 18:00:00', 'venue' => 'Brands Hatch (Indy)', 'country' => 'UK', 'rounds' => '30 – 34', 'description' => 'Trucks & Fireworks. Halloween weekend. Where legends are made and championships are decided under the autumn lights.', 'highlight' => 'Title Decider', 'is_international' => false, 'feature_link' => null, 'sort_order' => 7],
+            ['event_code' => '07', 'title' => 'The Grand Finale', 'date_display' => 'Oct 31 – Nov 1', 'starts_at' => '2026-10-31 09:00:00', 'ends_at' => '2026-11-01 18:00:00', 'venue' => 'Brands Hatch (Indy)', 'country' => 'UK', 'rounds' => '30 – 34', 'description' => 'Trucks and Fireworks. David Jenkins sealed the 2026 Division 1 title here on 1 November, with two races to spare, after winning both Saturday races and finishing fifth on Sunday morning.', 'highlight' => 'Title Decider — Champion', 'is_international' => false, 'feature_link' => null, 'sort_order' => 7],
         ];
 
         foreach ($events as $event) {
@@ -170,67 +161,6 @@ class MotorsportContentSeeder extends Seeder
         }
 
         if ($s2026) {
-            $entry2026 = [
-                ['slug' => 'stuart-oliver', 'rank' => 1, 'points' => 78, 'status' => 'provisional'],
-                ['slug' => 'michael-oliver', 'rank' => 2, 'points' => 78, 'status' => 'provisional'],
-                ['slug' => 'david-jenkins', 'rank' => 3, 'points' => 76, 'status' => 'provisional'],
-                ['slug' => 'ryan-smith', 'rank' => 4, 'points' => 75, 'status' => 'provisional'],
-                ['slug' => 'craig-reid', 'rank' => 5, 'points' => 56, 'status' => 'provisional'],
-                ['slug' => 'john-bowler', 'rank' => 6, 'points' => 54, 'status' => 'provisional'],
-                ['slug' => 'neil-yates', 'rank' => 7, 'points' => 53, 'status' => 'provisional'],
-                ['slug' => 'richard-collett', 'rank' => 8, 'points' => 45, 'status' => 'provisional'],
-                ['slug' => 'tom-orourke', 'rank' => 9, 'points' => 45, 'status' => 'provisional'],
-                ['slug' => 'steven-powell', 'rank' => 10, 'points' => 43, 'status' => 'provisional'],
-                ['slug' => 'nathan-smith', 'rank' => 11, 'points' => 38, 'status' => 'provisional'],
-                ['slug' => 'simon-reid', 'rank' => 12, 'points' => 16, 'status' => 'provisional'],
-            ];
-            $seeded2026DriverIds = [];
-            foreach ($entry2026 as $row) {
-                $driver = Driver::query()->where('slug', $row['slug'])->first();
-                if ($driver) {
-                    $seeded2026DriverIds[] = $driver->id;
-
-                    Standing::query()->updateOrCreate(
-                        ['season_id' => $s2026->id, 'driver_id' => $driver->id],
-                        [
-                            'rank' => $row['rank'],
-                            'points' => $row['points'],
-                            'division' => 'BTRC Division 1',
-                            'status' => $row['status'],
-                        ],
-                    );
-                }
-            }
-
-            Standing::query()
-                ->where('season_id', $s2026->id)
-                ->where('division', 'BTRC Division 1')
-                ->whereNotIn('driver_id', $seeded2026DriverIds)
-                ->delete();
-
-            $contenders = [
-                ['driver_slug' => 'ryan-smith', 'subtitle' => 'Chasing a record 11th title', 'threat' => 'extreme', 'sort_order' => 1],
-                ['driver_slug' => 'stuart-oliver', 'subtitle' => 'The 10-time veteran rival', 'threat' => 'high', 'sort_order' => 2],
-                ['driver_slug' => 'david-jenkins', 'subtitle' => 'The tactical "Apex Predator"', 'threat' => 'jenkins', 'sort_order' => 3],
-                ['driver_slug' => 'michael-oliver', 'subtitle' => 'The rising force in the Oliver dynasty', 'threat' => 'high', 'sort_order' => 4],
-            ];
-            foreach ($contenders as $c) {
-                $driver = Driver::query()->where('slug', $c['driver_slug'])->first();
-                if ($driver === null) {
-                    continue;
-                }
-
-                SeasonContender::query()->updateOrCreate(
-                    ['season_id' => $s2026->id, 'driver_id' => $driver->id],
-                    [
-                        'name' => $driver->name,
-                        'subtitle' => $c['subtitle'],
-                        'threat_level' => $c['threat'],
-                        'sort_order' => $c['sort_order'],
-                    ],
-                );
-            }
-
             $firstEvent = RaceEvent::query()
                 ->where('season_id', $s2026->id)
                 ->orderBy('sort_order')
@@ -261,6 +191,9 @@ class MotorsportContentSeeder extends Seeder
                     );
                 }
             }
+
+            // Final 2026 Division 1 table, contenders, career highlight, and season copy.
+            $this->call(Season2026ChampionContentSeeder::class);
         }
     }
 

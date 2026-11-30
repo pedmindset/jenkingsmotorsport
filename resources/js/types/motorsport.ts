@@ -64,6 +64,15 @@ export type SeasonBanner = {
     eyebrow?: string;
     title?: string;
     body?: string;
+    link?: string;
+    link_label?: string;
+    next_up?: string;
+};
+
+export type SeasonHeroCopy = {
+    headline_primary?: string;
+    headline_accent?: string;
+    intro?: string;
 };
 
 export type SeasonPageSeason = {
@@ -72,6 +81,8 @@ export type SeasonPageSeason = {
     title: string;
     objectives?: SeasonObjective[];
     previousSeasonBanner?: SeasonBanner | null;
+    resultBanner?: SeasonBanner | null;
+    hero?: SeasonHeroCopy | null;
 };
 
 export type SeasonRaceRow = {

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $season_id
  * @property int $driver_id
  * @property int $rank
- * @property int $points
+ * @property float|int|string $points
  * @property string $division
  * @property string $status
  */
@@ -24,6 +24,17 @@ class Standing extends Model
         'division',
         'status',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'rank' => 'integer',
+            'points' => 'float',
+        ];
+    }
 
     /**
      * @return BelongsTo<Season, $this>

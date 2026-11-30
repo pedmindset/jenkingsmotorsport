@@ -12,8 +12,14 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
+/**
+ * Public championship standings, career results, and contenders page.
+ */
 class ChampionshipPageController extends Controller
 {
+    /**
+     * Render the championship page for Division 1 seasons.
+     */
     public function __invoke(Request $request): Response
     {
         $seasons = Season::query()
@@ -31,11 +37,13 @@ class ChampionshipPageController extends Controller
                 ->with('driver')
                 ->get();
 
+            $standingStatus = $rows->first()?->status ?? 'final';
+
             $standingSeasons[] = [
                 'year' => (string) $season->year,
-                'divisionLabel' => $season->year === 2025 ? 'Final' : 'Entry List',
+                'divisionLabel' => $standingStatus === 'final' ? 'Final' : 'Entry List',
                 'standings' => StandingPresenter::toStandingRows($rows),
-                'standingStatus' => $rows->first()?->status ?? 'final',
+                'standingStatus' => $standingStatus,
                 'isActive' => $season->is_active,
             ];
         }
@@ -81,9 +89,9 @@ class ChampionshipPageController extends Controller
             'careerResults' => $careerResults,
             'contenders2026' => $contenders,
             'meta' => [
-                'title' => 'Championship | The Leaderboard',
-                'description' => 'The Leaderboard. Numbers Don\'t Lie. Grit Doesn\'t Quit. Follow the 2026 British Truck Racing Championship standings and history.',
-                'image' => '/images/dave_standing_and_lifting_trophy_as_first_with_the_other_winners.jpg',
+                'title' => 'Championship | 2026 British Truck Racing Champions',
+                'description' => 'David Jenkins is the 2026 British Truck Racing Champion. Final Division 1 standings, career results, and the #69\'s path from five straight podiums to a second title.',
+                'image' => '/images/jenkins-2026-champion-trophy.webp',
             ],
         ]);
     }

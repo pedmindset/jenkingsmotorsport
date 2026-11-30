@@ -10,7 +10,7 @@ namespace App\Support\Motorsport;
 class BtrcStandingsHtmlParser
 {
     /**
-     * @return list<array{name: string, rank: int, points: int}>
+     * @return list<array{name: string, rank: int, points: float}>
      */
     public function parse(string $html, int $division = 1): array
     {
@@ -65,7 +65,7 @@ class BtrcStandingsHtmlParser
     }
 
     /**
-     * @return list<array{name: string, rank: int, points: int}>
+     * @return list<array{name: string, rank: int, points: float}>
      */
     private function parsePodium(\DOMXPath $xpath, \DOMNode $scope): array
     {
@@ -107,7 +107,7 @@ class BtrcStandingsHtmlParser
     }
 
     /**
-     * @return list<array{name: string, rank: int, points: int}>
+     * @return list<array{name: string, rank: int, points: float}>
      */
     private function parseTable(\DOMXPath $xpath, \DOMNode $scope): array
     {
@@ -209,24 +209,23 @@ class BtrcStandingsHtmlParser
         return (int) $digits;
     }
 
-    private function parsePointsDigits(string $raw): ?int
+    private function parsePointsDigits(string $raw): ?float
     {
-        $digits = preg_replace('/\D+/', '', $raw) ?? '';
-        if ($digits === '') {
+        if (! preg_match('/(\d+(?:\.\d+)?)/', $raw, $matches)) {
             return null;
         }
 
-        return (int) $digits;
+        return (float) $matches[1];
     }
 
     /**
-     * @param  list<array{name: string, rank: int, points: int}>  $podiumRows
-     * @param  list<array{name: string, rank: int, points: int}>  $tableRows
-     * @return list<array{name: string, rank: int, points: int}>
+     * @param  list<array{name: string, rank: int, points: float}>  $podiumRows
+     * @param  list<array{name: string, rank: int, points: float}>  $tableRows
+     * @return list<array{name: string, rank: int, points: float}>
      */
     private function mergeStandings(array $podiumRows, array $tableRows): array
     {
-        /** @var array<int, array{name: string, rank: int, points: int}> $byRank */
+        /** @var array<int, array{name: string, rank: int, points: float}> $byRank */
         $byRank = [];
 
         foreach ([...$podiumRows, ...$tableRows] as $row) {

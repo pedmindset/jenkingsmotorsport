@@ -86,7 +86,7 @@ it('parses standings html and upserts on dry-run off', function () {
 
     expect($row)->not->toBeNull()
         ->and($row->rank)->toBe(3)
-        ->and($row->points)->toBe(76)
+        ->and($row->points)->toBe(76.0)
         ->and($row->status)->toBe('provisional');
 });
 
@@ -146,10 +146,10 @@ it('imports podium-only html for the top three drivers', function () {
 
     expect($stuart)->not->toBeNull()
         ->and($stuart->rank)->toBe(1)
-        ->and($stuart->points)->toBe(88)
+        ->and($stuart->points)->toBe(88.0)
         ->and($david)->not->toBeNull()
         ->and($david->rank)->toBe(3)
-        ->and($david->points)->toBe(86);
+        ->and($david->points)->toBe(86.0);
 });
 
 it('merges podium and table rows into a full standings list', function () {
@@ -182,7 +182,7 @@ it('merges podium and table rows into a full standings list', function () {
 
     expect($ryan)->not->toBeNull()
         ->and($ryan->rank)->toBe(4)
-        ->and($ryan->points)->toBe(74);
+        ->and($ryan->points)->toBe(74.0);
 });
 
 it('scopes parsing to the requested division tab', function () {
@@ -215,7 +215,7 @@ it('scopes parsing to the requested division tab', function () {
 
     expect($martin)->not->toBeNull()
         ->and($martin->rank)->toBe(1)
-        ->and($martin->points)->toBe(50)
+        ->and($martin->points)->toBe(50.0)
         ->and($martin->division)->toBe('BTRC Division 2');
 
     $david = Standing::query()
@@ -239,8 +239,8 @@ it('parses combined podium and table html via the html parser', function () {
     $parsed = (new BtrcStandingsHtmlParser)->parse($html, 1);
 
     expect($parsed)->toHaveCount(2)
-        ->and($parsed[0])->toMatchArray(['name' => 'DAVID JENKINS', 'rank' => 3, 'points' => 76])
-        ->and($parsed[1])->toMatchArray(['name' => 'RYAN SMITH', 'rank' => 4, 'points' => 75]);
+        ->and($parsed[0])->toMatchArray(['name' => 'DAVID JENKINS', 'rank' => 3, 'points' => 76.0])
+        ->and($parsed[1])->toMatchArray(['name' => 'RYAN SMITH', 'rank' => 4, 'points' => 75.0]);
 });
 
 it('imports standings from a local html snapshot without http', function () {
