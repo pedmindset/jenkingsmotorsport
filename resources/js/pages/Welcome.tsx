@@ -1,16 +1,16 @@
-import { Button } from '@/components/ui/button';
-import LandingLayout from '@/layouts/LandingLayout';
+import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { motion, useInView } from 'framer-motion';
 import { Activity, ArrowRight, Cpu, Gauge, Wind } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
 
 import type {
     HomeCampaignCopy,
     SeasonRaceRow,
     TicketLink,
 } from '@/types/motorsport';
-import type { PageProps } from '@inertiajs/core';
 
 type WelcomePageProps = PageProps & {
     appUrl: string;
@@ -39,10 +39,11 @@ export default function Welcome() {
         ? new Date(nextRace.startsAt)
         : new Date(countdownFallbackIso);
     const displayDate = targetDate;
-    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+    const targetTime = displayDate.getTime();
+    const [timeLeft, setTimeLeft] = useState(() => timeUntil(targetTime));
 
-    function calculateTimeLeft() {
-        const difference = +displayDate - +new Date();
+    function timeUntil(target: number) {
+        const difference = target - Date.now();
         if (difference > 0) {
             return {
                 days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -55,11 +56,11 @@ export default function Welcome() {
     }
 
     useEffect(() => {
-        const timer = setInterval(() => {
-            setTimeLeft(calculateTimeLeft());
-        }, 1000);
+        const tick = () => setTimeLeft(timeUntil(targetTime));
+        tick();
+        const timer = setInterval(tick, 1000);
         return () => clearInterval(timer);
-    }, [displayDate]);
+    }, [targetTime]);
 
     const timelineRef = useRef(null);
     const isInView = useInView(timelineRef, { once: true, margin: '-100px' });

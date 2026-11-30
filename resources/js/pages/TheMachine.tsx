@@ -1,6 +1,3 @@
-import LandingLayout from '@/layouts/LandingLayout';
-import { motorsportLucideIcon } from '@/lib/motorsport-icons';
-import type { VehiclePayload, VehicleSpecRow } from '@/types/motorsport';
 import type { PageProps } from '@inertiajs/core';
 import { usePage } from '@inertiajs/react';
 import {
@@ -29,6 +26,9 @@ import {
     Zap,
 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
+import LandingLayout from '@/layouts/LandingLayout';
+import { motorsportLucideIcon } from '@/lib/motorsport-icons';
+import type { VehiclePayload, VehicleSpecRow } from '@/types/motorsport';
 
 type MachineBop = {
     eyebrow?: string;
@@ -68,7 +68,7 @@ export default function TheMachine() {
     const y = useTransform(scrollYProgress, [0, 1], [0, 500]);
 
     // "Rumble" effect state
-    const [isIdling, setIsIdling] = useState(true);
+    const isIdling = true;
     // Water spray animation state
     const [showWaterSpray, setShowWaterSpray] = useState(false);
 
@@ -528,8 +528,8 @@ export default function TheMachine() {
                                                         opacity: 1,
                                                     }}
                                                     animate={{
-                                                        left: `${Math.random() * 100}%`,
-                                                        top: `${Math.random() * 100}%`,
+                                                        left: `${(i * 37) % 100}%`,
+                                                        top: `${(i * 53) % 100}%`,
                                                         opacity: 0,
                                                         scale: [1, 3, 0],
                                                     }}

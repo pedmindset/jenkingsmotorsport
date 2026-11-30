@@ -1,13 +1,13 @@
+import type { PageProps } from '@inertiajs/core';
+import { Link, usePage } from '@inertiajs/react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Check, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import LandingLayout from '@/layouts/LandingLayout';
 import type {
     PartnershipTierCard,
     TechnicalPartnerCard,
 } from '@/types/motorsport';
-import type { PageProps } from '@inertiajs/core';
-import { Link, usePage } from '@inertiajs/react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Check, Download } from 'lucide-react';
 
 type PartnerPitch = {
     eyebrow?: string;
@@ -248,7 +248,7 @@ export default function Partnerships() {
                             </div>
 
                             <div className="grid grid-cols-1 gap-0 border border-white/10 bg-secondary/20 lg:grid-cols-3">
-                                {tiers.map((tier, index) => (
+                                {tiers.map((tier) => (
                                     <div
                                         key={tier.name}
                                         className={`relative border-b border-white/10 p-8 transition-colors last:border-0 hover:bg-white/5 md:p-12 lg:border-r lg:border-b-0 ${tier.highlight ? 'bg-primary/5' : ''}`}

@@ -1,15 +1,3 @@
-import { Button } from '@/components/ui/button';
-import LandingLayout from '@/layouts/LandingLayout';
-import {
-    standingsStatusLabel,
-    standingsTableRowClassNames,
-} from '@/lib/standings-visual';
-import type {
-    CareerResultRow,
-    ContenderRow,
-    StandingRow,
-    StandingSeasonPayload,
-} from '@/types/motorsport';
 import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -27,6 +15,18 @@ import {
     Zap,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
+import {
+    standingsStatusLabel,
+    standingsTableRowClassNames,
+} from '@/lib/standings-visual';
+import type {
+    CareerResultRow,
+    ContenderRow,
+    StandingRow,
+    StandingSeasonPayload,
+} from '@/types/motorsport';
 
 type ChampionshipPageProps = PageProps & {
     standingSeasons: StandingSeasonPayload[];
@@ -113,12 +113,15 @@ export default function Championship() {
     const isFinalStandings = activeSeason?.standingStatus === 'final';
     const divisionLabel = activeSeason?.divisionLabel ?? '';
     const podiumStandings = useMemo(() => {
+        const rows =
+            standingSeasons.find((season) => season.year === activeYear)
+                ?.standings ?? [];
         const podiumOrder = [2, 1, 3];
 
         return podiumOrder
-            .map((rank) => standings.find((driver) => driver.rank === rank))
+            .map((rank) => rows.find((driver) => driver.rank === rank))
             .filter((driver): driver is StandingRow => driver !== undefined);
-    }, [standings]);
+    }, [standingSeasons, activeYear]);
 
     return (
         <LandingLayout

@@ -1,10 +1,10 @@
-import LandingLayout from '@/layouts/LandingLayout';
-import { motorsportLucideIcon } from '@/lib/motorsport-icons';
-import type { LegacyContent, LegacyTimelineSection } from '@/types/motorsport';
 import type { PageProps } from '@inertiajs/core';
 import { usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { BadgeCheck, Hammer, Trophy } from 'lucide-react';
+import LandingLayout from '@/layouts/LandingLayout';
+import { motorsportLucideIcon } from '@/lib/motorsport-icons';
+import type { LegacyContent, LegacyTimelineSection } from '@/types/motorsport';
 
 const TimelineSection = ({
     year,
@@ -257,7 +257,7 @@ export default function Legacy() {
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-white/10">
-                                        {factRows.map((row, i) => (
+                                        {factRows.map((row) => (
                                             <tr
                                                 key={row.info}
                                                 className="transition-colors hover:bg-white/5"

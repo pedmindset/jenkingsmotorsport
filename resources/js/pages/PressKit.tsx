@@ -1,7 +1,7 @@
-import LandingLayout from '@/layouts/LandingLayout';
 import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight, Download } from 'lucide-react';
+import LandingLayout from '@/layouts/LandingLayout';
 
 type PressAsset = { title: string; href: string; caption: string };
 type PressPlaceholder = { title: string; note: string };

@@ -1,7 +1,7 @@
-import LandingLayout from '@/layouts/LandingLayout';
 import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
+import LandingLayout from '@/layouts/LandingLayout';
 
 type DriverPayload = {
     name: string;

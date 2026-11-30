@@ -1,3 +1,7 @@
+import { Link, usePage } from '@inertiajs/react';
+import { ChevronDown, Menu } from 'lucide-react';
+import type { PropsWithChildren } from 'react';
+import { type ReactElement, useEffect, useMemo, useState } from 'react';
 import Footer from '@/components/Landing/Footer';
 import SEO from '@/components/seo';
 import { Button } from '@/components/ui/button';
@@ -21,16 +25,6 @@ import type {
     NavLinkLeaf,
     SharedData,
 } from '@/types';
-import { Link, usePage } from '@inertiajs/react';
-import { ChevronDown, Menu } from 'lucide-react';
-import {
-    type ReactElement,
-    PropsWithChildren,
-    useEffect,
-    useLayoutEffect,
-    useMemo,
-    useState,
-} from 'react';
 
 interface LandingLayoutProps extends PropsWithChildren {
     title: string;
@@ -304,27 +298,33 @@ export default function LandingLayout({
 
     const pathname = useMemo(() => page.url.split('?')[0] ?? '/', [page.url]);
 
-    const [mobileOpenGroups, setMobileOpenGroups] = useState<
-        Record<string, boolean>
-    >({});
-
-    useLayoutEffect(() => {
-        setMobileOpenGroups((prev) => {
-            const next = { ...prev };
-            for (const entry of navEntries) {
-                if (isNavLinkGroup(entry)) {
-                    const shouldOpen = entry.items.some((leaf) =>
-                        linkMatchesPath(pathname, leaf.href),
-                    );
-                    if (shouldOpen) {
-                        next[entry.label] = true;
-                    }
-                }
+    const routeOpenGroups = useMemo(() => {
+        const next: Record<string, boolean> = {};
+        for (const entry of navEntries) {
+            if (
+                isNavLinkGroup(entry) &&
+                entry.items.some((leaf) => linkMatchesPath(pathname, leaf.href))
+            ) {
+                next[entry.label] = true;
             }
+        }
 
-            return next;
-        });
+        return next;
     }, [pathname, navEntries]);
+
+    const [mobileGroupState, setMobileGroupState] = useState<{
+        path: string;
+        groups: Record<string, boolean>;
+    }>({ path: pathname, groups: {} });
+
+    if (mobileGroupState.path !== pathname) {
+        setMobileGroupState({ path: pathname, groups: {} });
+    }
+
+    const mobileOpenGroups = {
+        ...routeOpenGroups,
+        ...(mobileGroupState.path === pathname ? mobileGroupState.groups : {}),
+    };
 
     useEffect(() => {
         const handleScroll = (): void => {
@@ -415,9 +415,15 @@ export default function LandingLayout({
                                                 false
                                             }
                                             onOpenChange={(next) =>
-                                                setMobileOpenGroups((prev) => ({
-                                                    ...prev,
-                                                    [entry.label]: next,
+                                                setMobileGroupState((prev) => ({
+                                                    path: pathname,
+                                                    groups: {
+                                                        ...(prev.path ===
+                                                        pathname
+                                                            ? prev.groups
+                                                            : {}),
+                                                        [entry.label]: next,
+                                                    },
                                                 }))
                                             }
                                         />

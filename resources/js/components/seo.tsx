@@ -1,4 +1,5 @@
 import { Head, usePage } from '@inertiajs/react';
+import type { SharedData } from '@/types';
 
 interface SEOProps {
     title?: string;
@@ -16,7 +17,7 @@ export default function SEO({
     type = 'website',
     schema,
 }: SEOProps & { schema?: string | object }) {
-    const { props, url: pageUrl } = usePage<any>();
+    const { props, url: pageUrl } = usePage<SharedData>();
     const { appUrl } = props;
     const effectiveUrl = url || `${appUrl}${pageUrl}`;
 

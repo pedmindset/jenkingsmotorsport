@@ -1,8 +1,3 @@
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { flattenNavLeaves } from '@/lib/nav-links';
-import type { SharedData } from '@/types';
-import type { NavLinkEntry } from '@/types/motorsport';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
@@ -11,8 +6,15 @@ import {
     Instagram,
     Loader2,
     Mail,
+    type LucideIcon,
 } from 'lucide-react';
-import { FormEventHandler, useMemo } from 'react';
+import type { FormEventHandler } from 'react';
+import { useMemo } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { flattenNavLeaves } from '@/lib/nav-links';
+import type { SharedData } from '@/types';
+import type { NavLinkEntry } from '@/types/motorsport';
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -312,7 +314,7 @@ function SocialLink({
     label,
 }: {
     href: string;
-    icon: any;
+    icon: LucideIcon;
     label: string;
 }) {
     return (

@@ -1,7 +1,3 @@
-import { Button } from '@/components/ui/button';
-import LandingLayout from '@/layouts/LandingLayout';
-import { motorsportLucideIcon } from '@/lib/motorsport-icons';
-import type { LeMansContent, LeMansJourneyLocation } from '@/types/motorsport';
 import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import {
@@ -28,6 +24,10 @@ import {
     X,
 } from 'lucide-react';
 import { createElement, useMemo, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
+import { motorsportLucideIcon } from '@/lib/motorsport-icons';
+import type { LeMansContent, LeMansJourneyLocation } from '@/types/motorsport';
 
 interface JourneyLocation {
     id: string;

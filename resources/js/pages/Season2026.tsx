@@ -1,14 +1,3 @@
-import { StandingsTableBlock } from '@/components/motorsport/StandingsTableBlock';
-import { Button } from '@/components/ui/button';
-import LandingLayout from '@/layouts/LandingLayout';
-import { motorsportLucideIcon } from '@/lib/motorsport-icons';
-import { cn } from '@/lib/utils';
-import type {
-    RoundResultsRoundPayload,
-    SeasonPageSeason,
-    SeasonRaceRow,
-    SeasonStandingTablePayload,
-} from '@/types/motorsport';
 import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
@@ -26,6 +15,17 @@ import {
     Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { StandingsTableBlock } from '@/components/motorsport/StandingsTableBlock';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
+import { motorsportLucideIcon } from '@/lib/motorsport-icons';
+import { cn } from '@/lib/utils';
+import type {
+    RoundResultsRoundPayload,
+    SeasonPageSeason,
+    SeasonRaceRow,
+    SeasonStandingTablePayload,
+} from '@/types/motorsport';
 
 type Season2026Props = PageProps & {
     season: SeasonPageSeason;
