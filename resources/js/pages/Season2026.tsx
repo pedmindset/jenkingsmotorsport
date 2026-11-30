@@ -1,14 +1,14 @@
-import LandingLayout from '@/layouts/LandingLayout';
-import { StandingsTableBlock } from '@/components/motorsport/StandingsTableBlock';
+import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
-    Calendar, MapPin, Flag, Clock, Target, Users,
+    Calendar, MapPin, Flag, Target, Users,
     ChevronRight, ChevronDown, Timer, Globe, Flame, Award
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useState, useEffect, useMemo } from 'react';
-import type { PageProps } from '@inertiajs/core';
+import { StandingsTableBlock } from '@/components/motorsport/StandingsTableBlock';
+import { Button } from '@/components/ui/button';
+import LandingLayout from '@/layouts/LandingLayout';
 import { motorsportLucideIcon } from '@/lib/motorsport-icons';
 import { cn } from '@/lib/utils';
 import type { RoundResultsRoundPayload, SeasonPageSeason, SeasonRaceRow, SeasonStandingTablePayload } from '@/types/motorsport';
@@ -58,17 +58,18 @@ export default function Season2026() {
     const banner = season.previousSeasonBanner;
     const resultBanner = season.resultBanner;
     const hero = season.hero;
-    const seasonComplete = standingTable.standingStatus === 'final' || races.every((race) => race.dateObj.getTime() < Date.now());
+    const seasonComplete = standingTable.standingStatus === 'final';
     const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
     const [nextRace, setNextRace] = useState<Race | null>(null);
+    const showResultBanner = Boolean(resultBanner && seasonComplete);
+    const displayNextRace = showResultBanner ? null : nextRace;
 
     useEffect(() => {
         if (seasonComplete) {
-            setNextRace(null);
             return;
         }
 
-        const findNextRace = () => {
+        const findNextRace = (): Race | null => {
             const now = new Date();
             for (const race of races) {
                 if (race.dateObj > now) {
@@ -96,9 +97,12 @@ export default function Season2026() {
             }
         };
 
-        updateCountdown();
         const interval = setInterval(updateCountdown, 1000);
-        return () => clearInterval(interval);
+        const immediate = setTimeout(updateCountdown, 0);
+        return () => {
+            clearInterval(interval);
+            clearTimeout(immediate);
+        };
     }, [races, seasonComplete]);
 
     const seasonSchema = {
@@ -163,7 +167,7 @@ export default function Season2026() {
                         </motion.div>
 
                         {/* Season result or next-race countdown */}
-                        {resultBanner && seasonComplete ? (
+                        {showResultBanner && resultBanner ? (
                             <motion.div
                                 initial={{ y: 30, opacity: 0 }}
                                 animate={{ y: 0, opacity: 1 }}
@@ -198,7 +202,7 @@ export default function Season2026() {
                                     </div>
                                 </div>
                             </motion.div>
-                        ) : nextRace && (
+                        ) : displayNextRace && (
                             <motion.div
                                 initial={{ y: 30, opacity: 0 }}
                                 animate={{ y: 0, opacity: 1 }}
@@ -213,11 +217,11 @@ export default function Season2026() {
                                                 <span className="font-heading text-sm uppercase tracking-widest">Next Race</span>
                                             </div>
                                             <h3 className="font-heading text-2xl md:text-3xl font-bold uppercase italic text-white">
-                                                {nextRace.title}
+                                                {displayNextRace.title}
                                             </h3>
                                             <p className="text-muted-foreground flex items-center gap-2 justify-center md:justify-start mt-1">
                                                 <MapPin className="h-4 w-4" />
-                                                {nextRace.venue}
+                                                {displayNextRace.venue}
                                             </p>
                                         </div>
 
