@@ -1,7 +1,15 @@
 import type { PageProps } from '@inertiajs/core';
 import { Link, usePage } from '@inertiajs/react';
 import { motion, useInView } from 'framer-motion';
-import { Activity, ArrowRight, Cpu, Gauge, Wind } from 'lucide-react';
+import {
+    Activity,
+    ArrowRight,
+    ArrowUpRight,
+    Calendar,
+    Cpu,
+    Gauge,
+    Wind,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import LandingLayout from '@/layouts/LandingLayout';
@@ -90,107 +98,179 @@ export default function Welcome() {
             url={appUrl}
             schema={teamSchema}
         >
-            <section className="relative min-h-[100dvh] w-full overflow-hidden bg-black">
-                <div className="absolute inset-0 z-0">
+            <section className="relative overflow-hidden bg-zinc-950 lg:flex lg:min-h-[min(78svh,712px)] lg:items-center">
+                <div className="relative h-[44svh] max-h-[440px] min-h-[320px] w-full overflow-hidden lg:pointer-events-none lg:absolute lg:inset-0 lg:z-0 lg:h-full lg:max-h-none lg:min-h-0">
                     <img
                         src={campaign.image}
                         alt={campaign.headline}
-                        className="h-full w-full object-cover opacity-50"
+                        className="h-full w-full object-cover object-[50%_26%] lg:translate-x-[15%] lg:scale-[1.04] lg:object-[50%_24%]"
                     />
-                    <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/55 to-black" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/75 via-black/30 to-transparent lg:hidden" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-zinc-950 via-zinc-950/55 to-transparent lg:hidden" />
+                    <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(9,9,11)_0%,rgba(9,9,11,0.97)_18%,rgba(9,9,11,0.84)_34%,rgba(9,9,11,0.32)_48%,rgba(9,9,11,0)_62%,rgba(9,9,11,0)_88%,rgba(9,9,11,0.62)_100%)] lg:block" />
+                    <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(0,0,0,0.68)_0%,rgba(0,0,0,0.18)_18%,rgba(0,0,0,0)_34%,rgba(0,0,0,0)_82%,rgba(9,9,11,0.72)_100%)] lg:block" />
+                    <p className="pointer-events-none absolute right-6 bottom-4 z-10 hidden bg-black/55 px-2.5 py-1 text-[10px] tracking-[0.2em] text-white/75 uppercase backdrop-blur-xs lg:block">
+                        {campaign.image_credit}
+                    </p>
                 </div>
 
-                <div className="relative z-20 container mx-auto flex min-h-[100dvh] flex-col justify-center px-4 pt-32 pb-16 md:px-6">
-                    <div className="max-w-5xl">
+                <div className="relative z-20 container mx-auto px-4 pt-3 pb-8 sm:px-6 lg:py-24 lg:pt-28">
+                    <div className="max-w-xl lg:max-w-[33rem] xl:max-w-[36rem]">
                         <motion.p
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="mb-4 font-heading text-sm tracking-[0.35em] text-primary uppercase"
+                            className="mb-3.5 inline-flex items-start gap-2.5 font-heading text-xs font-bold tracking-[0.26em] text-sky-300 uppercase sm:items-center sm:text-sm"
                         >
-                            {campaign.eyebrow}
+                            <span
+                                aria-hidden="true"
+                                className="mt-1 h-2.5 w-2.5 shrink-0 -skew-x-12 bg-sky-400 sm:mt-0"
+                            />
+                            <span>{campaign.eyebrow}</span>
                         </motion.p>
                         <motion.h1
-                            initial={{ opacity: 0, y: 40 }}
+                            initial={{ opacity: 0, y: 32 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7 }}
-                            className="mb-6 font-heading text-5xl leading-[0.9] font-black tracking-tighter text-white uppercase italic md:text-7xl lg:text-8xl"
+                            transition={{ duration: 0.65 }}
+                            className="mb-4 font-heading text-4xl leading-[0.92] font-black tracking-tighter text-white uppercase italic drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] sm:text-5xl lg:mb-5 lg:text-6xl xl:text-7xl"
                         >
                             {campaign.headline}
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3 }}
-                            className="max-w-2xl border-l-4 border-primary pl-6 text-lg font-medium text-white/85 md:text-xl"
+                            transition={{ delay: 0.25 }}
+                            className="max-w-md border-l-2 border-sky-400 pl-4 text-base leading-relaxed font-medium text-zinc-200 sm:text-lg"
                         >
                             {campaign.subheadline}
                         </motion.p>
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5 }}
-                            className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
+                            transition={{ delay: 0.4 }}
+                            className="mt-7 flex flex-col gap-3 px-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:px-0 lg:mt-8"
                         >
                             <Link
                                 href={campaign.primary_cta_href}
-                                className="inline-flex -skew-x-12 items-center justify-center bg-primary px-8 py-4 font-heading font-black tracking-widest text-white uppercase italic shadow-[0_0_20px_rgba(37,99,235,0.5)] transition-all hover:bg-primary/90"
+                                className="inline-flex -skew-x-12 items-center justify-center bg-primary px-6 py-3.5 font-heading text-sm font-black tracking-widest text-white uppercase italic shadow-[0_0_24px_rgba(37,99,235,0.45)] ring-1 ring-white/15 transition-all hover:bg-blue-700"
                             >
                                 <span className="flex skew-x-12 items-center gap-2">
                                     {campaign.primary_cta_label}{' '}
-                                    <ArrowRight className="h-5 w-5" />
+                                    <ArrowRight className="h-4 w-4" />
                                 </span>
                             </Link>
                             <Link
                                 href={campaign.secondary_cta_href}
-                                className="inline-flex -skew-x-12 items-center justify-center border border-white/30 px-8 py-4 font-heading font-black tracking-widest text-white uppercase italic transition-all hover:bg-white hover:text-black"
+                                className="inline-flex -skew-x-12 items-center justify-center border border-white/40 bg-black/50 px-6 py-3.5 font-heading text-sm font-black tracking-widest text-white uppercase italic backdrop-blur-xs transition-all hover:border-white hover:bg-white hover:text-black"
                             >
                                 <span className="skew-x-12">
                                     {campaign.secondary_cta_label}
                                 </span>
                             </Link>
                         </motion.div>
-                        <p className="mt-6 text-xs tracking-widest text-white/50 uppercase">
+                        <p className="mt-5 text-[10px] tracking-[0.2em] text-zinc-500 uppercase lg:hidden">
                             {campaign.image_credit}
                         </p>
                     </div>
+                </div>
+            </section>
 
-                    <div className="mt-12 max-w-4xl border border-white/10 bg-black/70 p-5 backdrop-blur-md md:p-6">
-                        <p className="font-heading text-xs tracking-[0.3em] text-primary uppercase">
-                            {campaign.countdown_label}
-                        </p>
-                        <p className="mt-2 font-heading text-4xl font-black text-white italic md:text-5xl">
-                            {String(timeLeft.days).padStart(2, '0')}
-                            <span className="ml-2 text-lg text-white/60 not-italic">
-                                days
-                            </span>
-                        </p>
-                        <p className="mt-1 font-mono text-sm text-white/70">
-                            {String(timeLeft.hours).padStart(2, '0')}h{' '}
-                            {String(timeLeft.minutes).padStart(2, '0')}m{' '}
-                            {String(timeLeft.seconds).padStart(2, '0')}s
-                            {nextRace ? ` · ${nextRace.date}` : ''}
-                        </p>
-                        <p className="mt-3 max-w-xl text-sm text-white/60">
-                            {campaign.countdown_note}
-                        </p>
-                        {ticketLinks.length > 0 && (
-                            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                                {ticketLinks.map((ticket) => (
-                                    <a
-                                        key={ticket.href}
-                                        href={ticket.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-xs font-bold tracking-widest text-primary uppercase hover:text-white"
+            <section className="relative border-y border-white/10 bg-[#070b14]">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-primary via-sky-400/70 to-transparent" />
+                <div className="container mx-auto px-4 py-5 sm:px-6 lg:py-5">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+                        <div className="lg:col-span-6">
+                            <div className="flex flex-wrap items-center gap-3">
+                                <p className="inline-flex items-center gap-2 font-heading text-xs font-bold tracking-[0.26em] text-sky-300 uppercase">
+                                    <Calendar className="h-3.5 w-3.5 text-sky-400" />
+                                    <span>{campaign.countdown_label}</span>
+                                </p>
+                                {nextRace && (
+                                    <span className="border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-200">
+                                        {nextRace.title} · {nextRace.date}
+                                    </span>
+                                )}
+                            </div>
+
+                            <div className="mt-3 grid max-w-md grid-cols-4 gap-2 sm:gap-3">
+                                {[
+                                    {
+                                        value: String(timeLeft.days).padStart(
+                                            2,
+                                            '0',
+                                        ),
+                                        unit: 'Days',
+                                        featured: true,
+                                    },
+                                    {
+                                        value: String(timeLeft.hours).padStart(
+                                            2,
+                                            '0',
+                                        ),
+                                        unit: 'Hrs',
+                                        featured: false,
+                                    },
+                                    {
+                                        value: String(
+                                            timeLeft.minutes,
+                                        ).padStart(2, '0'),
+                                        unit: 'Min',
+                                        featured: false,
+                                    },
+                                    {
+                                        value: String(
+                                            timeLeft.seconds,
+                                        ).padStart(2, '0'),
+                                        unit: 'Sec',
+                                        featured: false,
+                                    },
+                                ].map((item) => (
+                                    <div
+                                        key={item.unit}
+                                        className={`border px-2.5 py-2 text-center ${
+                                            item.featured
+                                                ? 'border-sky-400/40 bg-primary/25'
+                                                : 'border-white/10 bg-zinc-950/90'
+                                        }`}
                                     >
-                                        Tickets · {ticket.label}
-                                    </a>
+                                        <span className="block font-condensed text-2xl leading-none font-black tracking-tight text-white tabular-nums sm:text-3xl">
+                                            {item.value}
+                                        </span>
+                                        <span className="mt-1 block text-[10px] font-semibold tracking-[0.22em] text-zinc-400 uppercase">
+                                            {item.unit}
+                                        </span>
+                                    </div>
                                 ))}
                             </div>
+
+                            <p className="mt-2.5 max-w-xl text-xs leading-relaxed text-zinc-400">
+                                {campaign.countdown_note}
+                            </p>
+                        </div>
+
+                        {ticketLinks.length > 0 && (
+                            <div className="border-t border-white/10 pt-5 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                                <p className="font-heading text-xs font-bold tracking-[0.26em] text-sky-300 uppercase">
+                                    2027 MSV Tickets
+                                </p>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                    {ticketLinks.map((ticket) => (
+                                        <a
+                                            key={ticket.href}
+                                            href={ticket.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group inline-flex items-center gap-1.5 border border-sky-400/35 bg-sky-500/10 px-3 py-2 text-xs font-bold tracking-wider text-sky-100 uppercase transition-colors hover:border-sky-300 hover:bg-primary hover:text-white"
+                                        >
+                                            <span>{ticket.label}</span>
+                                            <ArrowUpRight className="h-3.5 w-3.5 text-sky-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                                        </a>
+                                    ))}
+                                </div>
+                                <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                                    {campaign.ticket_note}
+                                </p>
+                            </div>
                         )}
-                        <p className="mt-3 text-sm text-white/50">
-                            {campaign.ticket_note}
-                        </p>
                     </div>
                 </div>
             </section>
