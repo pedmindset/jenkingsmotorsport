@@ -39,6 +39,8 @@ it('seeds the champion post by slug and is idempotent', function () {
         ->and($post->content)->not->toContain('The fireworks over Brands Hatch')
         ->and($post->content)->not->toContain('trophy in the garage')
         ->and($post->content)->toContain('#69 MAN TGX')
+        ->and($post->content)->toContain('| Pos | Driver | Truck | Points |')
+        ->and($post->category?->name)->toBe('Championship')
         ->and($post->tags)->toHaveCount(2);
 
     $this->get('/blog/'.DavidJenkins2026ChampionPostSeeder::SLUG)
