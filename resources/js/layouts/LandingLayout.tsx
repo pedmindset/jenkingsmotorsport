@@ -65,7 +65,6 @@ const defaultNavEntries: NavLinkEntry[] = [
             { name: 'Press kit', href: '/press', external: false },
         ],
     },
-    { name: 'Contact', href: '/contact', external: false },
     { name: 'Shop', href: shopHrefFallback, external: true },
 ];
 

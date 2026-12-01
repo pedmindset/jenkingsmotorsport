@@ -20,6 +20,8 @@ it('renders a champions homepage aimed at the 2027 opener', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('Welcome')
             ->where('campaign.headline', 'The #1 plate comes home')
+            ->where('campaign.image', '/images/jenkins-2026-champion-hero.jpg')
+            ->where('campaign.image_credit', 'Photo: Jenkins Motorsports')
             ->where('campaign.primary_cta_label', 'Read the title story')
             ->where('campaign.secondary_cta_href', '/season/2027-btrc')
             ->where('countdownFallbackIso', '2027-04-03T00:00:00+00:00')
@@ -28,9 +30,16 @@ it('renders a champions homepage aimed at the 2027 opener', function () {
             ->has('ticketLinks', 3)
             ->where('meta.description', 'David Jenkins and the #69 MAN TGX are the 2026 British Truck Racing Champions. 506.5 points, sealed at Brands Hatch on 1 November. The 2027 season opens on 3 April.'));
 
-    expect(SiteSetting::query()->where('key', 'nav_links')->firstOrFail()->value)
-        ->toBeArray()
-        ->not->toBeEmpty();
+    /** @var array<int, array<string, mixed>> $navLinks */
+    $navLinks = SiteSetting::query()->where('key', 'nav_links')->firstOrFail()->value;
+    expect($navLinks)->toBeArray()->not->toBeEmpty();
+
+    $topLevelNames = collect($navLinks)->pluck('name')->filter()->all();
+    $topLevelHrefs = collect($navLinks)->pluck('href')->filter()->all();
+    expect($topLevelNames)->not->toContain('Contact')
+        ->and($topLevelHrefs)->not->toContain('/contact');
+
+    $this->get('/contact')->assertOk();
 });
 
 it('publishes the official 2027 calendar with ticket links and no guessed session time', function () {
@@ -100,7 +109,13 @@ it('serves the press kit, driver page, season-in-numbers post, and sitemap', fun
 
     $this->get('/drivers/stuart-oliver')->assertNotFound();
 
-    $this->get('/blog/2026-season-in-numbers')->assertOk();
+    $this->get('/blog/2026-season-in-numbers')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('BlogPost')
+            ->where('post.category.name', 'Championship')
+            ->where('post.content', fn (string $content): bool => str_contains($content, '| Pos | Driver | Truck | Points | Gap |'))
+            ->where('meta.image_credit', 'Photo: Az Edwards / AE-Photography.co.uk'));
 
     $this->get('/sitemap.xml')
         ->assertOk()

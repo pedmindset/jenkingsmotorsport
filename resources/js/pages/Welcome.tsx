@@ -90,6 +90,9 @@ export default function Welcome() {
         foundingDate: '1984',
     };
 
+    const isOptimizedChampionHero =
+        campaign.image === '/images/jenkins-2026-champion-hero.jpg';
+
     return (
         <LandingLayout
             title={campaign.meta_title}
@@ -98,13 +101,41 @@ export default function Welcome() {
             url={appUrl}
             schema={teamSchema}
         >
-            <section className="relative overflow-hidden bg-zinc-950 lg:flex lg:min-h-[min(78svh,712px)] lg:items-center">
-                <div className="relative h-[44svh] max-h-[440px] min-h-[320px] w-full overflow-hidden lg:pointer-events-none lg:absolute lg:inset-0 lg:z-0 lg:h-full lg:max-h-none lg:min-h-0">
-                    <img
-                        src={campaign.image}
-                        alt={campaign.headline}
-                        className="h-full w-full object-cover object-[50%_26%] lg:translate-x-[15%] lg:scale-[1.04] lg:object-[50%_24%]"
-                    />
+            <section className="relative overflow-hidden bg-zinc-950 lg:flex lg:min-h-[min(78svh,720px)] lg:items-center">
+                <div className="relative h-[46svh] max-h-[470px] min-h-[340px] w-full overflow-hidden lg:pointer-events-none lg:absolute lg:inset-0 lg:z-0 lg:h-full lg:max-h-none lg:min-h-0">
+                    {isOptimizedChampionHero ? (
+                        <picture className="block h-full w-full">
+                            <source
+                                type="image/avif"
+                                srcSet="/images/jenkins-2026-champion-hero-768.avif 768w, /images/jenkins-2026-champion-hero-1280.avif 1280w, /images/jenkins-2026-champion-hero-1920.avif 1920w"
+                                sizes="100vw"
+                            />
+                            <source
+                                type="image/webp"
+                                srcSet="/images/jenkins-2026-champion-hero-768.webp 768w, /images/jenkins-2026-champion-hero-1280.webp 1280w, /images/jenkins-2026-champion-hero-1920.webp 1920w"
+                                sizes="100vw"
+                            />
+                            <img
+                                src={campaign.image}
+                                srcSet="/images/jenkins-2026-champion-hero-768.jpg 768w, /images/jenkins-2026-champion-hero-1280.jpg 1280w, /images/jenkins-2026-champion-hero-1920.jpg 1920w"
+                                sizes="100vw"
+                                alt={campaign.headline}
+                                width={1920}
+                                height={1280}
+                                fetchPriority="high"
+                                decoding="async"
+                                className="h-full w-full object-cover object-[50%_18%] sm:object-[50%_20%] lg:translate-x-[15%] lg:scale-[1.02] lg:object-[50%_22%]"
+                            />
+                        </picture>
+                    ) : (
+                        <img
+                            src={campaign.image}
+                            alt={campaign.headline}
+                            fetchPriority="high"
+                            decoding="async"
+                            className="h-full w-full object-cover object-[50%_18%] sm:object-[50%_20%] lg:translate-x-[15%] lg:scale-[1.02] lg:object-[50%_22%]"
+                        />
+                    )}
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/75 via-black/30 to-transparent lg:hidden" />
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-zinc-950 via-zinc-950/55 to-transparent lg:hidden" />
                     <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(9,9,11)_0%,rgba(9,9,11,0.97)_18%,rgba(9,9,11,0.84)_34%,rgba(9,9,11,0.32)_48%,rgba(9,9,11,0)_62%,rgba(9,9,11,0)_88%,rgba(9,9,11,0.62)_100%)] lg:block" />

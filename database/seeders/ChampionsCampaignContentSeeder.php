@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\BlogPost;
+use App\Models\Category;
 use App\Models\ContentBlock;
 use App\Models\Driver;
 use App\Models\MediaAsset;
@@ -91,7 +92,6 @@ class ChampionsCampaignContentSeeder extends Seeder
                     ['name' => 'Press kit', 'href' => '/press', 'external' => false],
                 ],
             ],
-            ['name' => 'Contact', 'href' => '/contact', 'external' => false],
             ['name' => 'Shop', 'href' => $shopHref, 'external' => true],
         ]);
     }
@@ -590,6 +590,11 @@ class ChampionsCampaignContentSeeder extends Seeder
             ?? User::query()->where('is_admin', true)->value('id')
             ?? User::query()->value('id');
 
+        $category = Category::query()->updateOrCreate(
+            ['slug' => 'championship'],
+            ['name' => 'Championship'],
+        );
+
         $racingNews = Tag::query()->updateOrCreate(
             ['slug' => 'racing-news'],
             ['name' => 'Racing News'],
@@ -601,6 +606,14 @@ The 2026 British Truck Racing Championship is complete. These are figures alread
 ## The table
 
 David Jenkins, #69 MAN TGX, finished first on **506.5** points. Stuart Oliver was second on **474**. Michael Oliver was third on **394**. The winning margin was **32.5** points.
+
+| Pos | Driver | Truck | Points | Gap |
+|---:|---|---|---:|---:|
+| 1 | **David Jenkins** | MAN TGX #69 | **506.5** | — |
+| 2 | Stuart Oliver | Volvo VNL | 474 | -32.5 |
+| 3 | Michael Oliver | — | 394 | -112.5 |
+| 4 | Craig Reid | — | 382 | -124.5 |
+| 5 | Nathan Smith | — | 376 | -130.5 |
 
 ## How the title was sealed
 
@@ -631,6 +644,7 @@ MARKDOWN;
                 'is_featured' => false,
                 'published_at' => now(),
                 'author_id' => $authorId,
+                'category_id' => $category->id,
             ],
         );
 

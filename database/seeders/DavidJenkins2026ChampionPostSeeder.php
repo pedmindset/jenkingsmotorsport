@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\BlogPost;
+use App\Models\Category;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -24,6 +25,11 @@ class DavidJenkins2026ChampionPostSeeder extends Seeder
      */
     public function run(): void
     {
+        $category = Category::query()->updateOrCreate(
+            ['slug' => 'championship'],
+            ['name' => 'Championship'],
+        );
+
         $racingNews = Tag::query()->updateOrCreate(
             ['slug' => 'racing-news'],
             ['name' => 'Racing News'],
@@ -63,9 +69,9 @@ Behind them, Jenkins kept the truck clean and kept the points coming. He crossed
 
 [Jenks celebrated the way only he could](https://www.msv.com/news/2026/nov/1/british-truck-racing-jenkins-crowned-btrc-champion-for-the-second-time): standing on top of the MAN TGX cab in front of a packed, sold-out Trucks and Fireworks crowd.
 
-"When you say that I'm Division 1 champion out loud it sounds amazing," [Jenkins told the championship afterwards](https://btrc.co/david-jenkins-revels-in-long-awaited-title-success/). "It still doesn't feel real. On Saturday night I went to bed at half eight and was awake at three; I was just sat there wondering how the day was going to go.
-
-"In the end it worked out perfectly. Honestly, my job has been so easy this weekend because the truck that the team has given me has been incredible. We've had immense pace and that was proven in races one and two."
+> "When you say that I'm Division 1 champion out loud it sounds amazing," [Jenkins told the championship afterwards](https://btrc.co/david-jenkins-revels-in-long-awaited-title-success/). "It still doesn't feel real. On Saturday night I went to bed at half eight and was awake at three; I was just sat there wondering how the day was going to go.
+>
+> "In the end it worked out perfectly. Honestly, my job has been so easy this weekend because the truck that the team has given me has been incredible. We've had immense pace and that was proven in races one and two."
 
 With the pressure off, Oliver won the penultimate race of the season to lock down vice-champion. As darkness settled over the Indy circuit, Simon Reid took the final win of 2026.
 
@@ -73,13 +79,13 @@ With the pressure off, Oliver won the penultimate race of the season to lock dow
 
 The official final classification, as published by the [British Truck Racing Championship](https://btrc.co/standings/), is:
 
-| | Driver | Truck | Points |
-|---|---|---|---|
+| Pos | Driver | Truck | Points |
+|---:|---|---|---:|
 | 1 | **David Jenkins** | MAN TGX #69 | **506.5** |
 | 2 | Stuart Oliver | Volvo VNL | 474 |
-| 3 | Michael Oliver | | 394 |
-| 4 | Craig Reid | | 382 |
-| 5 | Nathan Smith | | 376 |
+| 3 | Michael Oliver | — | 394 |
+| 4 | Craig Reid | — | 382 |
+| 5 | Nathan Smith | — | 376 |
 
 Jenkins's winning margin was **32.5 points**. The full table is on our [2026 season page](/season). His career record — including this second title, and the 2011 crown that came before it — is on the [championship page](/championship).
 
@@ -155,6 +161,7 @@ CHAMPION_MARKDOWN;
                 'is_featured' => true,
                 'published_at' => now(),
                 'author_id' => $authorId,
+                'category_id' => $category->id,
             ],
         );
 
