@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\BlogPost;
+use App\Models\Category;
 use App\Models\Tag;
 use Illuminate\Database\Seeder;
 
@@ -10,6 +11,11 @@ class BlogSeeder extends Seeder
 {
     public function run(): void
     {
+        $category = Category::query()->updateOrCreate(
+            ['slug' => 'season-preview'],
+            ['name' => 'Season Preview'],
+        );
+
         $racingNews = Tag::query()->updateOrCreate(
             ['slug' => 'racing-news'],
             ['name' => 'Racing News'],
@@ -84,6 +90,7 @@ MARKDOWN;
                 'is_featured' => true,
                 'published_at' => now(),
                 'author_id' => 1,
+                'category_id' => $category->id,
             ],
         );
 

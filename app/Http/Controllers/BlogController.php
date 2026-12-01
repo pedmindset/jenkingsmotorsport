@@ -85,10 +85,23 @@ class BlogController extends Controller
             ->firstOrFail();
 
         $isChampionPost = $post->slug === 'david-jenkins-2026-british-truck-racing-champion';
+        $isSeasonInNumbers = $post->slug === '2026-season-in-numbers';
 
         $metaTitle = $isChampionPost
             ? 'David Jenkins: 2026 British Truck Racing Champion'
             : $post->title;
+
+        $imageAlt = match (true) {
+            $isChampionPost => 'David Jenkins and the #69 MAN TGX on track at Brands Hatch, 2026 BTRC finale',
+            $isSeasonInNumbers => 'David Jenkins celebrates the 2026 British Truck Racing Championship title on top of the #69 MAN TGX cab at Brands Hatch',
+            default => null,
+        };
+
+        $imageCredit = match (true) {
+            $isChampionPost => 'Photo: Graham Holbon / holbonphotography.com',
+            $isSeasonInNumbers => 'Photo: Az Edwards / AE-Photography.co.uk',
+            default => null,
+        };
 
         return Inertia::render('BlogPost', [
             'post' => $this->transformPost($post, true),
@@ -96,12 +109,8 @@ class BlogController extends Controller
                 'title' => $metaTitle,
                 'description' => $post->excerpt,
                 'image' => PublicMediaUrl::absoluteUrl($post->image_path),
-                'image_alt' => $isChampionPost
-                    ? 'David Jenkins and the #69 MAN TGX on track at Brands Hatch, 2026 BTRC finale'
-                    : null,
-                'image_credit' => $isChampionPost
-                    ? 'Photo: Graham Holbon / holbonphotography.com'
-                    : null,
+                'image_alt' => $imageAlt,
+                'image_credit' => $imageCredit,
             ],
             'schema' => $this->schemaForPost($post),
         ]);
